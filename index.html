@@ -138,8 +138,8 @@
             <input id="logo-upload-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="handleLogoUpload(event)" class="hidden" />
             <button type="button" onclick="document.getElementById('logo-upload-input').click()" title="Haz clic para cambiar el icono de cabecera (PNG)" class="group relative w-12 h-12 rounded-2xl bg-gradient-to-br from-psBlue via-psElectric to-sky-200 p-[1.5px] shadow-ps-glow shrink-0 transition hover:scale-105 active:scale-95 focus:outline-none">
               <div class="w-full h-full rounded-[14.5px] bg-slate-950/90 flex items-center justify-center overflow-hidden relative">
-                <img id="header-logo-img" src="assets/logo.png" alt="Logo Platineitor" onload="this.classList.remove('hidden'); document.getElementById('header-logo-svg')?.classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('header-logo-svg')?.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
-                <svg id="header-logo-svg" class="w-6 h-6 text-psPlatinum drop-shadow" viewBox="0 0 24 24" fill="none">
+                <img id="header-logo-img" src="assets/logo.png" alt="Logo Platineitor" onerror="this.classList.add('hidden'); document.getElementById('header-logo-svg')?.classList.remove('hidden');" class="w-full h-full object-cover" />
+                <svg id="header-logo-svg" class="hidden w-6 h-6 text-psPlatinum drop-shadow" viewBox="0 0 24 24" fill="none">
                   <path d="M7 4h10v5a5 5 0 01-10 0V4z" fill="url(#platGrad)" stroke="#e2ecff" stroke-width="1.2"/>
                   <path d="M7 6H4.5a1.5 1.5 0 00-1.5 1.5v1A3.5 3.5 0 006.5 12H7M17 6h2.5A1.5 1.5 0 0121 7.5v1A3.5 3.5 0 0117.5 12H17" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"/>
                   <path d="M12 14v4m-4 2h8" stroke="#e2ecff" stroke-width="1.7" stroke-linecap="round"/>
@@ -170,17 +170,17 @@
               <span id="header-name-mobile" class="text-xs font-bold text-white max-w-[72px] truncate">Jugador</span>
               <span id="header-lvl-mobile" class="text-[10px] font-black text-psPlatinum bg-psBlue/30 px-1.5 py-0.5 rounded-md tabular-nums">Nv.1</span>
             </button>
-            <button onclick="openAIGeneratorModal()" class="p-2 rounded-xl bg-gradient-to-r from-psBlue to-psElectric text-white shadow-md shadow-psBlue/30 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Generar Guía IA" aria-label="Generar Guía IA">
-              <img src="assets/icons/ai.png" alt="" class="hidden w-5 h-5 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span class="text-sm leading-none">✨</span>
+            <button onclick="openAIGeneratorModal()" class="p-1.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric text-white shadow-md shadow-psBlue/30 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Generar Guía IA" aria-label="Generar Guía IA">
+              <img src="assets/icons/ai.png" alt="" class="w-6 h-6 object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden text-sm leading-none">✨</span>
             </button>
-            <button onclick="openTextImporterModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-psPlatinum border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Importar Texto" aria-label="Importar Texto">
-              <img src="assets/icons/import.png" alt="" class="hidden w-5 h-5 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span class="text-sm leading-none">📋</span>
+            <button onclick="openTextImporterModal()" class="p-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-psPlatinum border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Importar Texto" aria-label="Importar Texto">
+              <img src="assets/icons/import.png" alt="" class="w-6 h-6 object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden text-sm leading-none">📋</span>
             </button>
             <button onclick="openAddGameModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Nuevo Juego" aria-label="Nuevo Juego">
               <span class="text-sm leading-none">➕</span>
             </button>
-            <button onclick="openBackupModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Backup" aria-label="Backup">
-              <img src="assets/icons/backup.png" alt="" class="hidden w-5 h-5 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span class="text-sm leading-none">💾</span>
+            <button onclick="openBackupModal()" class="p-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Backup" aria-label="Backup">
+              <img src="assets/icons/backup.png" alt="" class="w-6 h-6 object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden text-sm leading-none">💾</span>
             </button>
           </div>
         </div>
@@ -236,17 +236,17 @@
               </div>
             </div>
           </button>
-          <button onclick="openAIGeneratorModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-psBlue via-blue-600 to-psElectric hover:brightness-110 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-ps-glow active:scale-[0.98]">
-            <img src="assets/icons/ai.png" alt="" class="hidden w-4 h-4 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>✨</span> Generar Guía IA
+          <button onclick="openAIGeneratorModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-psBlue via-blue-600 to-psElectric hover:brightness-110 text-white font-bold text-xs flex items-center gap-2 transition shadow-ps-glow active:scale-[0.98]">
+            <img src="assets/icons/ai.png" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">✨</span> Generar Guía IA
           </button>
-          <button onclick="openTextImporterModal()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 text-psPlatinum border border-slate-700/80 font-semibold text-xs flex items-center gap-1.5 transition">
-            <img src="assets/icons/import.png" alt="" class="hidden w-4 h-4 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>📋</span> Importar Texto
+          <button onclick="openTextImporterModal()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 text-psPlatinum border border-slate-700/80 font-semibold text-xs flex items-center gap-2 transition">
+            <img src="assets/icons/import.png" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">📋</span> Importar Texto
           </button>
           <button onclick="openAddGameModal()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 text-white border border-slate-700/80 font-semibold text-xs flex items-center gap-1.5 transition">
             <span>➕</span> Nuevo Juego
           </button>
-          <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs flex items-center gap-1.5 transition">
-            <img src="assets/icons/backup.png" alt="" class="hidden w-4 h-4 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>💾</span> Backup
+          <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs flex items-center gap-2 transition">
+            <img src="assets/icons/backup.png" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">💾</span> Backup
           </button>
         </div>
 
@@ -295,7 +295,7 @@
             </h2>
           </div>
           <button onclick="openAIGeneratorModal(searchQuery)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-md shadow-psBlue/30 shrink-0">
-            <span>✨</span> Generar Guía con IA al instante
+            <img src="assets/icons/ai.png" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">✨</span> Generar Guía con IA al instante
           </button>
         </div>
         <div id="multi-source-links" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
@@ -348,11 +348,11 @@
         Genera la guía completa al instante con IA, importa una lista desde PSNProfiles/PowerPyx o añádelo manualmente.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <button onclick="openAIGeneratorModal(searchQuery)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white font-bold text-sm transition shadow-ps-glow">
-          ✨ Generar Guía con IA
+        <button onclick="openAIGeneratorModal(searchQuery)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white font-bold text-sm transition shadow-ps-glow inline-flex items-center gap-2">
+          <img src="assets/icons/ai.png" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">✨</span> Generar Guía con IA
         </button>
-        <button onclick="openTextImporterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 font-semibold text-sm transition">
-          📋 Importar desde texto
+        <button onclick="openTextImporterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 font-semibold text-sm transition inline-flex items-center gap-2">
+          <img src="assets/icons/import.png" alt="" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">📋</span> Importar desde texto
         </button>
         <button onclick="openAddGameModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
           ➕ Nuevo juego
@@ -450,10 +450,10 @@
             </h3>
             <div class="flex flex-wrap items-center gap-2">
               <button id="complete-missing-ai-btn" onclick="completeMissingGuidesAI()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white transition shadow-md shadow-psBlue/25 flex items-center gap-1.5">
-                <span>✨</span> Completar guías faltantes con IA
+                <img src="assets/icons/ai.png" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">✨</span> Completar guías faltantes con IA
               </button>
-              <button onclick="openTextImporterModal(activeGameId)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 transition">
-                📋 Importar trofeos
+              <button onclick="openTextImporterModal(activeGameId)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 transition inline-flex items-center gap-1.5">
+                <img src="assets/icons/import.png" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">📋</span> Importar trofeos
               </button>
               <button id="toggle-all-guides-btn" onclick="toggleAllGuides()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                 Expandir guías
@@ -628,7 +628,12 @@
   <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="ps-glass w-full max-w-md rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden">
       <div class="p-5 border-b border-slate-800 flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-white">Copia de Seguridad y Datos</h2>
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center overflow-hidden p-1">
+            <img src="assets/icons/backup.png" alt="" class="w-full h-full object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden text-base">💾</span>
+          </span>
+          <h2 class="text-lg font-extrabold text-white">Copia de Seguridad y Datos</h2>
+        </div>
         <button onclick="closeBackupModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -683,7 +688,7 @@
       <div class="p-5 border-b border-slate-800 bg-gradient-to-r from-psBlue/30 via-slate-900 to-slate-950 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-psBlue/30 border border-psElectric/40 flex items-center justify-center text-lg shadow-inner overflow-hidden p-1">
-            <img src="assets/icons/ai.png" alt="" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>✨</span>
+            <img src="assets/icons/ai.png" alt="" class="w-full h-full object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">✨</span>
           </span>
           <div>
             <h2 class="text-lg font-extrabold text-white">Generador de Guías con IA</h2>
@@ -796,7 +801,7 @@
       <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-lg overflow-hidden p-1">
-            <img src="assets/icons/import.png" alt="" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>📋</span>
+            <img src="assets/icons/import.png" alt="" class="w-full h-full object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">📋</span>
           </span>
           <div>
             <h2 class="text-lg font-extrabold text-white">Importador Inteligente desde Texto</h2>
@@ -1063,6 +1068,28 @@
           </div>
         </div>
 
+        <!-- Guías de juegos guardadas en este perfil (con opción de eliminar) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-psPlatinum flex items-center gap-2">
+              Guías de juegos en tu perfil
+              <span id="profile-games-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-psBlue/25 text-psPlatinum border border-psElectric/35 tabular-nums">0</span>
+            </h3>
+            <span class="text-[11px] text-slate-400">Elimina las guías que ya no necesites</span>
+          </div>
+
+          <!-- Confirmación de borrado de guía de juego -->
+          <div id="delete-game-confirm" class="hidden p-3.5 rounded-2xl bg-rose-950/75 border border-rose-500/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="delete-game-msg" class="text-xs text-rose-200 font-semibold">¿Eliminar esta guía de juego y su progreso?</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="cancelDeleteGameFromProfile()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Cancelar</button>
+              <button type="button" onclick="executeDeleteGameFromProfile()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">Sí, eliminar guía</button>
+            </div>
+          </div>
+
+          <div id="profile-games-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
         <!-- Copia de Seguridad Vinculada al Perfil -->
         <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
           <div>
@@ -1070,8 +1097,8 @@
             <p class="text-xs text-slate-400 mt-0.5">Exporta o importa el progreso vinculado exclusivamente al perfil activo.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 text-xs font-bold transition">
-              💾 Exportar perfil (.json)
+            <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 text-xs font-bold transition flex items-center justify-center gap-2">
+              <img src="assets/icons/backup.png" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">💾</span> Exportar perfil (.json)
             </button>
             <button type="button" onclick="document.getElementById('import-json-input').click()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
               📂 Importar JSON a este perfil
@@ -1119,6 +1146,7 @@
     let editSelectedAvatar = PROFILE_AVATARS[0];
     let editSelectedAccent = PROFILE_ACCENTS[0].hex;
     let pendingDeleteProfileId = null;
+    let pendingDeleteGameId = null;
     let aiCandidates = [];
     let aiSearchParams = { platform: 'PS5', depth: '12 y 15' };
 
@@ -1453,7 +1481,9 @@
         svg.classList.add('hidden');
         updateFavicon(dataUrl);
       } else {
-        // Intenta cargar el icono local assets/logo.png del repositorio; si no existe, muestra el SVG
+        // Intenta cargar el icono local assets/logo.png del repositorio; si no existe, onerror muestra el SVG
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
         img.src = 'assets/logo.png';
       }
     }
@@ -1511,7 +1541,7 @@
       const safeEmoji = escapeHtml(avatar || '🎮');
       if (idx === -1) return `<span>${safeEmoji}</span>`;
       const src = `assets/avatars/avatar-${idx + 1}.png`;
-      return `<img src="${src}" alt="Avatar ${idx + 1}" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>${safeEmoji}</span>`;
+      return `<img src="${src}" alt="Avatar ${idx + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><span class="hidden">${safeEmoji}</span>`;
     }
 
     function getActiveProfile() {
@@ -1528,7 +1558,7 @@
             profiles = parsed;
             const found = profiles.find(p => p.id === savedActiveId) || profiles[0];
             activeProfileId = found.id;
-            games = Array.isArray(found.games) && found.games.length > 0
+            games = Array.isArray(found.games)
               ? found.games
               : JSON.parse(JSON.stringify(INITIAL_GAMES));
             return;
@@ -1746,7 +1776,9 @@
       editSelectedAvatar = active.avatar || PROFILE_AVATARS[0];
       editSelectedAccent = active.accent || PROFILE_ACCENTS[0].hex;
       pendingDeleteProfileId = null;
+      pendingDeleteGameId = null;
       document.getElementById('delete-profile-confirm').classList.add('hidden');
+      document.getElementById('delete-game-confirm').classList.add('hidden');
       toggleQuickNewProfile(false);
       renderProfileModal();
       document.getElementById('profile-modal').classList.remove('hidden');
@@ -1816,6 +1848,63 @@
           </div>
         `;
       }).join('');
+
+      // Lista de guías de juegos del perfil activo con opción de eliminar
+      const gamesCountEl = document.getElementById('profile-games-count');
+      const gamesListEl = document.getElementById('profile-games-list');
+      if (gamesCountEl) gamesCountEl.textContent = games.length;
+      if (gamesListEl) {
+        if (games.length === 0) {
+          gamesListEl.innerHTML = '<div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center text-xs text-slate-400">No tienes guías de juegos en este perfil. Puedes añadirlas con el Generador IA o el Importador.</div>';
+        } else {
+          gamesListEl.innerHTML = games.map(g => {
+            const prog = getGameProgress(g);
+            return `
+              <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-slate-700 flex items-center justify-between gap-2.5 transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-lg shrink-0">${escapeHtml(g.emblem || '🎮')}</span>
+                  <div class="min-w-0">
+                    <p class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(g.title)}</p>
+                    <p class="text-[11px] text-slate-400 font-semibold tabular-nums">${escapeHtml(g.platform || 'PS5')} · ${prog.unlocked}/${prog.total} trofeos (${prog.pct}%)</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="closeProfileModal(); openGameDetail('${g.id}');" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-psPlatinum text-xs font-semibold transition">Abrir</button>
+                  <button type="button" onclick="confirmDeleteGameFromProfile('${g.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold transition" title="Eliminar guía">🗑 Eliminar</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function confirmDeleteGameFromProfile(gameId) {
+      const target = games.find(g => g.id === gameId);
+      if (!target) return;
+      pendingDeleteGameId = gameId;
+      document.getElementById('delete-game-msg').textContent = `¿Eliminar la guía de "${target.title}" y todo su progreso en este perfil?`;
+      document.getElementById('delete-game-confirm').classList.remove('hidden');
+    }
+
+    function cancelDeleteGameFromProfile() {
+      pendingDeleteGameId = null;
+      document.getElementById('delete-game-confirm').classList.add('hidden');
+    }
+
+    function executeDeleteGameFromProfile() {
+      if (!pendingDeleteGameId) return;
+      const deleted = games.find(g => g.id === pendingDeleteGameId);
+      games = games.filter(g => g.id !== pendingDeleteGameId);
+      if (activeGameId === pendingDeleteGameId) {
+        closeGameDetailModal();
+      }
+      pendingDeleteGameId = null;
+      document.getElementById('delete-game-confirm').classList.add('hidden');
+      saveData();
+      renderAll();
+      renderProfileModal();
+      showToast('Guía eliminada', deleted ? `Se ha borrado "${deleted.title}" de tu perfil.` : 'Guía eliminada.', 'info');
     }
 
     function handleEditProfile(e) {
