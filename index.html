@@ -1,0 +1,3314 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Platineitor — Guías de Trofeos PlayStation</title>
+  <!-- Favicon automático desde la carpeta assets/ en GitHub -->
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <!-- Fuente Inter para máxima legibilidad y precisión editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            psBg: '#050811',
+            psSurface: '#0b1222',
+            psBlue: '#0070d1',
+            psElectric: '#00a2ff',
+            psPlatinum: '#e2ecff',
+            trophyPlatinum: '#bae6fd',
+            trophyGold: '#fbbf24',
+            trophySilver: '#cbd5e1',
+            trophyBronze: '#d97706',
+          },
+          boxShadow: {
+            'ps-glow': '0 0 32px -6px rgba(0, 112, 209, 0.55)',
+            'plat-glow': '0 0 36px -6px rgba(186, 230, 253, 0.45)',
+          }
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #050811;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(0, 112, 209, 0.24) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 45% at 85% 5%, rgba(0, 162, 255, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 50% at 50% 110%, rgba(0, 112, 209, 0.16) 0%, transparent 60%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glassmorphism refinado estilo PS5 */
+    .ps-glass {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(9, 14, 28, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .ps-glass-header {
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .ps-card {
+      background: linear-gradient(180deg, rgba(17, 25, 45, 0.75) 0%, rgba(10, 15, 30, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .ps-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 162, 255, 0.45);
+      box-shadow: 0 20px 40px -18px rgba(0, 112, 209, 0.45), 0 0 0 1px rgba(0, 162, 255, 0.15);
+    }
+
+    .platinum-card {
+      border-color: rgba(186, 230, 253, 0.5) !important;
+      box-shadow: 0 0 32px -8px rgba(186, 230, 253, 0.32), inset 0 1px 0 rgba(226, 236, 255, 0.25);
+    }
+
+    /* Animaciones de Toast PS5 */
+    @keyframes psToastSlideIn {
+      0% { opacity: 0; transform: translate3d(32px, 0, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes psToastSlideOut {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(32px, 0, 0) scale(0.96); }
+    }
+    .ps-toast-enter { animation: psToastSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .ps-toast-exit { animation: psToastSlideOut 0.28s ease-in forwards; }
+
+    /* Destello sutil para logros Platino */
+    @keyframes platShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .plat-shimmer {
+      background: linear-gradient(110deg, rgba(186,230,253,0.12) 25%, rgba(226,236,255,0.32) 50%, rgba(186,230,253,0.12) 75%);
+      background-size: 200% 100%;
+      animation: platShimmer 3.5s linear infinite;
+    }
+
+    /* Scrollbar minimalista */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-psBlue selection:text-white">
+
+  <!-- Contenedor de Notificaciones flotantes estilo PlayStation 5 -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-3 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== 1. CABECERA FIJA CON GLASSMORPHISM ==================== -->
+  <header class="sticky top-0 z-40 ps-glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+
+        <!-- Identidad + Acciones Móvil -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Logo de Cabecera (clic para subir el icono PNG de Platineitor) -->
+            <input id="logo-upload-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="handleLogoUpload(event)" class="hidden" />
+            <button type="button" onclick="document.getElementById('logo-upload-input').click()" title="Haz clic para cambiar el icono de cabecera (PNG)" class="group relative w-12 h-12 rounded-2xl bg-gradient-to-br from-psBlue via-psElectric to-sky-200 p-[1.5px] shadow-ps-glow shrink-0 transition hover:scale-105 active:scale-95 focus:outline-none">
+              <div class="w-full h-full rounded-[14.5px] bg-slate-950/90 flex items-center justify-center overflow-hidden relative">
+                <img id="header-logo-img" src="assets/logo.png" alt="Logo Platineitor" onload="this.classList.remove('hidden'); document.getElementById('header-logo-svg')?.classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('header-logo-svg')?.classList.remove('hidden');" class="hidden w-full h-full object-cover" />
+                <svg id="header-logo-svg" class="w-6 h-6 text-psPlatinum drop-shadow" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 4h10v5a5 5 0 01-10 0V4z" fill="url(#platGrad)" stroke="#e2ecff" stroke-width="1.2"/>
+                  <path d="M7 6H4.5a1.5 1.5 0 00-1.5 1.5v1A3.5 3.5 0 006.5 12H7M17 6h2.5A1.5 1.5 0 0121 7.5v1A3.5 3.5 0 0117.5 12H17" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M12 14v4m-4 2h8" stroke="#e2ecff" stroke-width="1.7" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="platGrad" x1="7" y1="4" x2="17" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#e2ecff"/>
+                      <stop offset="0.5" stop-color="#38bdf8"/>
+                      <stop offset="1" stop-color="#0070d1"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-[10px] font-extrabold text-white">PNG</span>
+              </div>
+            </button>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Platineitor</h1>
+                <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-psBlue/20 text-psPlatinum border border-psElectric/35">PS5 / PS4</span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-400 font-medium">Guías de Trofeos PlayStation</p>
+            </div>
+          </div>
+
+          <!-- Botones compactos en móvil/tablet -->
+          <div class="flex xl:hidden items-center gap-1.5">
+            <button onclick="openProfileModal()" class="flex items-center gap-1.5 pl-1.5 pr-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 active:scale-95 transition" title="Mi Perfil" aria-label="Mi Perfil">
+              <span id="header-avatar-mobile" class="w-6 h-6 rounded-lg flex items-center justify-center text-xs shadow-inner overflow-hidden" style="background: rgba(0,112,209,0.25); border: 1px solid rgba(0,162,255,0.4);">🎮</span>
+              <span id="header-name-mobile" class="text-xs font-bold text-white max-w-[72px] truncate">Jugador</span>
+              <span id="header-lvl-mobile" class="text-[10px] font-black text-psPlatinum bg-psBlue/30 px-1.5 py-0.5 rounded-md tabular-nums">Nv.1</span>
+            </button>
+            <button onclick="openAIGeneratorModal()" class="p-2 rounded-xl bg-gradient-to-r from-psBlue to-psElectric text-white shadow-md shadow-psBlue/30 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Generar Guía IA" aria-label="Generar Guía IA">
+              <img src="assets/icons/ai.png" alt="" class="hidden w-5 h-5 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span class="text-sm leading-none">✨</span>
+            </button>
+            <button onclick="openTextImporterModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-psPlatinum border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Importar Texto" aria-label="Importar Texto">
+              <img src="assets/icons/import.png" alt="" class="hidden w-5 h-5 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span class="text-sm leading-none">📋</span>
+            </button>
+            <button onclick="openAddGameModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Nuevo Juego" aria-label="Nuevo Juego">
+              <span class="text-sm leading-none">➕</span>
+            </button>
+            <button onclick="openBackupModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 active:scale-95 transition flex items-center justify-center w-9 h-9" title="Backup" aria-label="Backup">
+              <img src="assets/icons/backup.png" alt="" class="hidden w-5 h-5 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span class="text-sm leading-none">💾</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Compacto de Estadísticas Globales -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 bg-slate-900/75 border border-slate-800/90 rounded-2xl px-3.5 py-2">
+          <div class="flex items-center gap-3 text-xs font-extrabold tabular-nums">
+            <span class="flex items-center gap-1.5 text-trophyPlatinum" title="Trofeos Platino">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+              <span id="stat-plat">0</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-trophyGold" title="Trofeos Oro">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+              <span id="stat-gold">0</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-trophySilver" title="Trofeos Plata">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+              <span id="stat-silver">0</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-trophyBronze" title="Trofeos Bronce">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+              <span id="stat-bronze">0</span>
+            </span>
+          </div>
+
+          <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
+
+          <div class="flex-1 min-w-[165px]">
+            <div class="flex items-center justify-between text-[11px] mb-1 tabular-nums">
+              <span class="text-slate-400 font-semibold">Progreso <span id="stat-total-text" class="text-white font-bold">0/0</span></span>
+              <span id="stat-global-pct" class="font-extrabold text-psPlatinum">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="stat-global-bar" class="h-full bg-gradient-to-r from-psBlue via-psElectric to-psPlatinum rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Acción (Escritorio) -->
+        <div class="hidden xl:flex items-center gap-2">
+          <!-- Píldora interactiva de Perfil PSN -->
+          <button onclick="openProfileModal()" class="group flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800/95 border border-slate-700/80 hover:border-psElectric/60 transition shadow-sm" title="Abrir Perfil de Jugador">
+            <span id="header-avatar-desktop" class="w-8 h-8 rounded-xl flex items-center justify-center text-base shadow-inner shrink-0 overflow-hidden transition group-hover:scale-105" style="background: rgba(0,112,209,0.25); border: 1px solid rgba(0,162,255,0.45);">🎮</span>
+            <div class="text-left leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span id="header-name-desktop" class="text-xs font-extrabold text-white max-w-[110px] truncate">Jugador</span>
+                <span id="header-lvl-desktop" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-psBlue/25 text-psPlatinum border border-psElectric/35 tabular-nums">Nv. 1</span>
+              </div>
+              <div class="flex items-center gap-1 text-[10px] text-slate-400 font-semibold tabular-nums mt-0.5">
+                <span class="text-trophyPlatinum">🏆 <span id="header-plat-desktop">0</span></span>
+                <span>·</span>
+                <span class="group-hover:text-psPlatinum transition">Ver perfil</span>
+              </div>
+            </div>
+          </button>
+          <button onclick="openAIGeneratorModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-psBlue via-blue-600 to-psElectric hover:brightness-110 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-ps-glow active:scale-[0.98]">
+            <img src="assets/icons/ai.png" alt="" class="hidden w-4 h-4 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>✨</span> Generar Guía IA
+          </button>
+          <button onclick="openTextImporterModal()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 text-psPlatinum border border-slate-700/80 font-semibold text-xs flex items-center gap-1.5 transition">
+            <img src="assets/icons/import.png" alt="" class="hidden w-4 h-4 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>📋</span> Importar Texto
+          </button>
+          <button onclick="openAddGameModal()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/90 text-white border border-slate-700/80 font-semibold text-xs flex items-center gap-1.5 transition">
+            <span>➕</span> Nuevo Juego
+          </button>
+          <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs flex items-center gap-1.5 transition">
+            <img src="assets/icons/backup.png" alt="" class="hidden w-4 h-4 object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>💾</span> Backup
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 2. Buscador Universal Multi-Fuente -->
+    <section class="space-y-3.5">
+      <div class="relative group">
+        <div class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-psBlue/40 via-psElectric/30 to-psPlatinum/20 opacity-0 group-focus-within:opacity-100 blur transition duration-300 pointer-events-none"></div>
+        <div class="relative flex items-center">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <svg class="w-5 h-5 text-psElectric" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </div>
+          <input
+            id="universal-search"
+            type="text"
+            autocomplete="off"
+            placeholder="Busca cualquier juego de PlayStation (ej. Elden Ring, Astro Bot, Sekiro, Hollow Knight)..."
+            class="w-full pl-12 pr-12 py-4 rounded-2xl ps-glass text-white placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:border-psElectric/60 transition"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-white transition"
+            title="Limpiar búsqueda"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Dinámico Multi-Fuente (6 fuentes + Botón IA) -->
+      <div id="multi-source-panel" class="hidden rounded-2xl ps-glass border border-psElectric/35 p-4 sm:p-5 shadow-ps-glow">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-psElectric animate-pulse shrink-0"></span>
+            <h2 class="text-sm sm:text-base font-bold text-white">
+              Explorar guías externas para: <span id="multi-source-query" class="text-psPlatinum"></span>
+            </h2>
+          </div>
+          <button onclick="openAIGeneratorModal(searchQuery)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-md shadow-psBlue/30 shrink-0">
+            <span>✨</span> Generar Guía con IA al instante
+          </button>
+        </div>
+        <div id="multi-source-links" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 3. Barra de Filtros Avanzados del Catálogo (Plataforma, Estado y Ordenación) -->
+    <section class="ps-glass rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Filtro Plataforma -->
+        <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+          <button data-plat="all" onclick="setPlatformFilter('all')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-psBlue text-white">Todas</button>
+          <button data-plat="PS5" onclick="setPlatformFilter('PS5')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">PS5</button>
+          <button data-plat="PS4" onclick="setPlatformFilter('PS4')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">PS4</button>
+        </div>
+
+        <!-- Filtro Estado -->
+        <div class="flex flex-wrap items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+          <button data-status="all" onclick="setStatusFilter('all')" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-700 text-white">Todos</button>
+          <button data-status="in_progress" onclick="setStatusFilter('in_progress')" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">En progreso</button>
+          <button data-status="platinum" onclick="setStatusFilter('platinum')" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">Platinados</button>
+          <button data-status="pending" onclick="setStatusFilter('pending')" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">Pendientes</button>
+        </div>
+      </div>
+
+      <!-- Ordenación y Contador -->
+      <div class="flex items-center justify-between lg:justify-end gap-3">
+        <p id="catalog-count" class="text-xs font-semibold text-slate-400 tabular-nums">Mostrando 7 juegos</p>
+        <select id="catalog-sort" onchange="setSortOrder(this.value)" class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-semibold text-slate-200 focus:outline-none focus:border-psElectric">
+          <option value="default">Orden: Destacados</option>
+          <option value="progress_desc">Progreso (Mayor %)</option>
+          <option value="diff_asc">Dificultad (Fácil primero)</option>
+          <option value="diff_desc">Dificultad (Difícil primero)</option>
+          <option value="hours_asc">Duración (Más cortos)</option>
+          <option value="alpha">Alfabético (A-Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Grid del Catálogo -->
+    <section id="games-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></section>
+
+    <!-- Estado vacío -->
+    <section id="empty-state" class="hidden text-center py-14 px-4 rounded-3xl ps-glass">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-psBlue/15 border border-psElectric/30 flex items-center justify-center text-psPlatinum">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-white mb-1.5">No hay juegos que coincidan en tu biblioteca</h3>
+      <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">
+        Genera la guía completa al instante con IA, importa una lista desde PSNProfiles/PowerPyx o añádelo manualmente.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button onclick="openAIGeneratorModal(searchQuery)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white font-bold text-sm transition shadow-ps-glow">
+          ✨ Generar Guía con IA
+        </button>
+        <button onclick="openTextImporterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 font-semibold text-sm transition">
+          📋 Importar desde texto
+        </button>
+        <button onclick="openAddGameModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition">
+          ➕ Nuevo juego
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. MODAL: FICHA DEL JUEGO Y GUÍAS DE TROFEOS ==================== -->
+  <div id="game-detail-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-5xl rounded-3xl shadow-2xl border border-slate-700/70 overflow-hidden my-auto max-h-[94vh] flex flex-col">
+
+      <!-- Banner Hero Cinematográfico -->
+      <div id="detail-banner" class="p-5 sm:p-7 border-b border-slate-800/90 flex items-start justify-between gap-4 relative overflow-hidden">
+        <!-- Patrón decorativo SVG de fondo -->
+        <svg class="absolute right-0 top-0 h-full w-64 opacity-15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <circle cx="150" cy="50" r="90" stroke="white" stroke-width="1"/>
+          <circle cx="150" cy="50" r="60" stroke="white" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M110 150l20-20m0 0l20 20m-20-20v-25" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="flex items-center gap-4 relative z-10 min-w-0">
+          <div id="detail-emblem" class="w-16 h-16 rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl shadow-xl shrink-0"></div>
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="detail-platform" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-black/45 text-white border border-white/20">PS5</span>
+              <span id="detail-platinum-badge" class="hidden px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider plat-shimmer text-psPlatinum border border-trophyPlatinum/60">★ PLATINADO</span>
+            </div>
+            <h2 id="detail-title" class="text-xl sm:text-3xl font-black tracking-tight text-white drop-shadow truncate">Título del Juego</h2>
+          </div>
+        </div>
+        <button onclick="closeGameDetailModal()" class="relative z-10 p-2.5 rounded-xl bg-black/45 hover:bg-black/70 text-white border border-white/15 transition shrink-0" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo Desplazable -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1">
+
+        <!-- Progreso + Métricas Clave -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-slate-900/80 rounded-2xl p-4 border border-slate-800/90 flex flex-col justify-center">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-2.5 tabular-nums">
+              <span class="font-bold text-slate-200">Progreso hacia el Platino</span>
+              <span id="detail-progress-text" class="font-extrabold text-psPlatinum">0% (0/0)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="detail-progress-bar" class="h-full bg-gradient-to-r from-psBlue via-psElectric to-psPlatinum rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="detail-specs" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Descripción y Tiempos de Completado (HowLongToBeat) -->
+        <div id="detail-hltb-section" class="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">⏱️</span>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-psPlatinum">Duración estimada (HowLongToBeat)</h3>
+              <span id="detail-meta-tag" class="hidden text-[11px] font-semibold text-slate-400"></span>
+            </div>
+            <a id="detail-hltb-link" href="https://howlongtobeat.com/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-psElectric hover:underline flex items-center gap-1 w-fit">
+              Ver en HowLongToBeat ↗
+            </a>
+          </div>
+          <p id="detail-synopsis" class="hidden text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          <div id="detail-hltb-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 tabular-nums"></div>
+        </div>
+
+        <!-- Enlaces Externos del Juego -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Guías externas:</span>
+          <div id="detail-external-links" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Hoja de Ruta (Roadmap) Desplegable -->
+        <details open class="group rounded-2xl bg-slate-900/60 border border-slate-800/90 overflow-hidden">
+          <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-psPlatinum hover:bg-slate-800/40 transition">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-psElectric" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+              Hoja de Ruta (Roadmap)
+            </span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div id="detail-roadmap" class="p-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </details>
+
+        <!-- Barra de Herramientas y Filtros de Trofeos -->
+        <div class="bg-slate-900/80 rounded-2xl p-4 border border-slate-800/90 space-y-3.5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              Guía de Trofeos
+              <span id="trophy-filtered-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-psBlue/20 text-psPlatinum border border-psBlue/40 tabular-nums">0</span>
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="complete-missing-ai-btn" onclick="completeMissingGuidesAI()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white transition shadow-md shadow-psBlue/25 flex items-center gap-1.5">
+                <span>✨</span> Completar guías faltantes con IA
+              </button>
+              <button onclick="openTextImporterModal(activeGameId)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 transition">
+                📋 Importar trofeos
+              </button>
+              <button id="toggle-all-guides-btn" onclick="toggleAllGuides()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                Expandir guías
+              </button>
+              <button onclick="openTrophyModal(null)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-psBlue text-white border border-slate-700 hover:border-psBlue transition">
+                ➕ Añadir trofeo
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros Avanzados de Trofeos -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <input
+              id="trophy-search-input"
+              type="text"
+              placeholder="Buscar trofeo o palabra clave..."
+              oninput="renderTrophiesList()"
+              class="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-psElectric"
+            />
+            <select id="trophy-status-filter" onchange="renderTrophiesList()" class="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-white focus:outline-none focus:border-psElectric">
+              <option value="all">Estado: Todos</option>
+              <option value="pending">Pendientes</option>
+              <option value="unlocked">Conseguidos</option>
+            </select>
+            <select id="trophy-grade-filter" onchange="renderTrophiesList()" class="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-white focus:outline-none focus:border-psElectric">
+              <option value="all">Grado: Todos</option>
+              <option value="platinum">Platino</option>
+              <option value="gold">Oro</option>
+              <option value="silver">Plata</option>
+              <option value="bronze">Bronce</option>
+            </select>
+            <select id="trophy-tag-filter" onchange="renderTrophiesList()" class="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-white focus:outline-none focus:border-psElectric">
+              <option value="all">Etiqueta: Todas</option>
+              <option value="Historia">Historia</option>
+              <option value="Coleccionable">Coleccionable</option>
+              <option value="Perdible">Perdible</option>
+              <option value="Combate">Combate</option>
+              <option value="Difícil">Difícil</option>
+              <option value="Exploración">Exploración</option>
+              <option value="Grindeo">Grindeo</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista de Trofeos con Acordeón -->
+        <div id="detail-trophies-list" class="space-y-3"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AÑADIR / EDITAR TROFEO CON GUÍA ==================== -->
+  <div id="trophy-editor-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h2 id="trophy-modal-title" class="text-lg font-extrabold text-white">Editar Guía de Trofeo</h2>
+        <button onclick="closeTrophyModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="trophy-editor-form" onsubmit="handleSaveTrophy(event)" class="p-5 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="te-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre del Trofeo *</label>
+            <input id="te-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Grado</label>
+            <select id="te-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric">
+              <option value="platinum">Platino</option>
+              <option value="gold">Oro</option>
+              <option value="silver">Plata</option>
+              <option value="bronze">Bronce</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Descripción oficial *</label>
+          <input id="te-desc" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Etiquetas</label>
+          <div id="te-tags-container" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-psPlatinum mb-1">Cómo conseguirlo (Guía paso a paso) *</label>
+          <textarea id="te-guide" rows="4" required placeholder="Explica paso a paso dónde ir, qué hacer, requisitos exactos o trucos..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white leading-relaxed focus:outline-none focus:border-psElectric"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-400 mb-1">Consejo Pro / Advertencia</label>
+          <textarea id="te-tip" rows="2" placeholder="Ej. Haz guardado manual antes de este jefe, o mejor zona de farmeo..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex justify-end gap-3">
+          <button type="button" onclick="closeTrophyModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-sm font-bold shadow-ps-glow">Guardar Trofeo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AÑADIR NUEVO JUEGO ==================== -->
+  <div id="add-game-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-extrabold text-white">Añadir Nuevo Juego al Catálogo</h2>
+        <button onclick="closeAddGameModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="add-game-form" onsubmit="handleCreateGame(event)" class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Título del Juego *</label>
+            <input id="new-title" type="text" required placeholder="Ej. Demon's Souls Remake" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Plataforma</label>
+            <select id="new-platform" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric">
+              <option value="PS5">PS5</option>
+              <option value="PS4">PS4</option>
+              <option value="PS5 / PS4">PS5 / PS4</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Dificultad (1 - 10)</label>
+            <input id="new-difficulty" type="number" min="1" max="10" value="5" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Horas Estimadas</label>
+            <input id="new-hours" type="text" value="35h" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Partidas Necesarias</label>
+            <input id="new-playthroughs" type="text" value="1 partida" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Trofeos Perdibles</label>
+            <input id="new-missables" type="number" min="0" value="0" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">¿Trofeos Online?</label>
+            <select id="new-online" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric">
+              <option value="No">No</option>
+              <option value="Sí">Sí</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-psPlatinum">Hoja de Ruta (Roadmap)</label>
+          <input id="new-step1" type="text" placeholder="Fase 1: Completar historia principal..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          <input id="new-step2" type="text" placeholder="Fase 2: Coleccionables y misiones secundarias..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          <input id="new-step3" type="text" placeholder="Fase 3: Limpieza final de trofeos..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex justify-end gap-3">
+          <button type="button" onclick="closeAddGameModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-sm font-bold shadow-ps-glow">Crear Juego</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKUP JSON Y RESTABLECER ==================== -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="ps-glass w-full max-w-md rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-white">Copia de Seguridad y Datos</h2>
+        <button onclick="closeBackupModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Exporta todo tu progreso, notas personales, juegos añadidos y guías editadas en un archivo <code class="text-psPlatinum font-semibold">.json</code>.
+        </p>
+        <button onclick="exportBackupJSON()" class="w-full py-3 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-ps-glow">
+          Exportar Progreso (.json)
+        </button>
+        <div>
+          <input id="import-json-input" type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+          <button onclick="document.getElementById('import-json-input').click()" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition">
+            Importar Copia (.json)
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Icono de cabecera (PNG)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="document.getElementById('logo-upload-input').click()" class="py-2 rounded-xl bg-psBlue/20 hover:bg-psBlue/35 text-psPlatinum border border-psElectric/35 font-semibold text-xs transition">
+              🖼️ Subir icono PNG
+            </button>
+            <button type="button" onclick="resetCustomLogo()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-xs transition">
+              ↺ Restaurar icono
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <button id="reset-btn-step1" onclick="showResetConfirm()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold text-xs transition">
+            Restablecer catálogo por defecto
+          </button>
+          <div id="reset-confirm-box" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 space-y-2.5 text-center">
+            <p class="text-xs text-rose-200 font-semibold">¿Seguro? Se borrará tu progreso actual y volverán los 7 juegos originales.</p>
+            <div class="flex justify-center gap-2">
+              <button onclick="hideResetConfirm()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Cancelar</button>
+              <button onclick="executeResetData()" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">Sí, restablecer</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="backup-status-msg" class="hidden text-xs font-semibold text-center p-2.5 rounded-xl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODAL: GENERADOR AUTOMÁTICO DE GUÍAS CON IA ==================== -->
+  <div id="ai-generator-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-3xl rounded-3xl shadow-2xl border border-psElectric/40 overflow-hidden my-auto max-h-[93vh] flex flex-col">
+      <div class="p-5 border-b border-slate-800 bg-gradient-to-r from-psBlue/30 via-slate-900 to-slate-950 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-psBlue/30 border border-psElectric/40 flex items-center justify-center text-lg shadow-inner overflow-hidden p-1">
+            <img src="assets/icons/ai.png" alt="" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>✨</span>
+          </span>
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Generador de Guías con IA</h2>
+            <p class="text-xs text-psPlatinum">Busca el juego exacto entre sus alternativas con tiempos de HowLongToBeat</p>
+          </div>
+        </div>
+        <button id="ai-modal-close-btn" onclick="closeAIGeneratorModal()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Paso 1: Formulario de Búsqueda -->
+      <form id="ai-generator-form" onsubmit="handleSearchAIGames(event)" class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <label for="ai-game-name" class="block text-xs font-semibold text-slate-300 mb-1">Nombre del juego de PlayStation *</label>
+          <input id="ai-game-name" type="text" required placeholder="Ej. Jedi Survivor, Sekiro, Resident Evil, Hollow Knight..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-psElectric" />
+          <p class="text-[11px] text-slate-400 mt-1.5">Primero te mostraremos las fichas completas del juego y entregas similares (con datos de HowLongToBeat) para que elijas el correcto.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ai-game-platform" class="block text-xs font-semibold text-slate-300 mb-1">Plataforma preferida</label>
+            <select id="ai-game-platform" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric">
+              <option value="PS5">PS5</option>
+              <option value="PS5 / PS4">PS5 / PS4</option>
+              <option value="PS4">PS4</option>
+              <option value="PS3">PS3</option>
+              <option value="PS Vita">PS Vita</option>
+            </select>
+          </div>
+          <div>
+            <label for="ai-game-depth" class="block text-xs font-semibold text-slate-300 mb-1">Cantidad de trofeos en la guía</label>
+            <select id="ai-game-depth" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric">
+              <option value="8 y 10">Rápida (8-10 trofeos clave)</option>
+              <option value="12 y 15" selected>Estándar (12-15 trofeos)</option>
+              <option value="18 y 22">Completa (18-22 trofeos)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ai-error-box" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 font-medium space-y-2.5"></div>
+
+        <!-- Configuración opcional de API Key propia -->
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleApiKeyPanel()" class="text-xs font-semibold text-slate-300 hover:text-psPlatinum flex items-center gap-1.5 transition">
+              <span>🔑</span>
+              <span>Clave API de Gemini (opcional)</span>
+              <span id="ai-key-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Configurada</span>
+            </button>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-psElectric hover:underline">
+              Conseguir clave gratis ↗
+            </a>
+          </div>
+          <div id="ai-key-panel" class="hidden space-y-2 pt-1">
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Si el servicio automático devuelve un error de permisos, pega aquí tu clave gratuita de Google AI Studio (se guarda únicamente en tu navegador).
+            </p>
+            <div class="flex gap-2">
+              <input id="ai-custom-key" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-psElectric" />
+              <button type="button" onclick="saveCustomApiKey()" class="px-3.5 py-2 rounded-xl bg-psBlue hover:bg-blue-600 text-white text-xs font-bold transition">Guardar</button>
+              <button type="button" id="ai-clear-key-btn" onclick="clearCustomApiKey()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs font-semibold border border-slate-700 transition">Borrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeAIGeneratorModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue via-blue-600 to-psElectric hover:brightness-110 text-white text-sm font-bold shadow-ps-glow flex items-center gap-2">
+            <span>🔍</span> Buscar fichas y alternativas
+          </button>
+        </div>
+      </form>
+
+      <!-- Paso 2: Selección de Ficha (Juego Exacto + Similares) -->
+      <div id="ai-candidates-view" class="hidden p-5 overflow-y-auto flex-1 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white">Selecciona el juego correcto</h3>
+            <p id="ai-candidates-subtitle" class="text-xs text-slate-400">Revisa las fichas completas y tiempos de HowLongToBeat antes de generar la guía.</p>
+          </div>
+          <button type="button" onclick="backToAISearchForm()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition w-fit shrink-0">
+            ← Nueva búsqueda
+          </button>
+        </div>
+        <div id="ai-candidates-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Pantalla de Carga Animada estilo PS5 -->
+      <div id="ai-loading-view" class="hidden p-8 text-center space-y-5">
+        <div class="relative w-20 h-20 mx-auto">
+          <div class="absolute inset-0 rounded-full border-4 border-psBlue/20"></div>
+          <div class="absolute inset-0 rounded-full border-4 border-t-psPlatinum border-r-psElectric border-b-transparent border-l-transparent animate-spin"></div>
+          <div class="absolute inset-2 rounded-full bg-psBlue/15 flex items-center justify-center text-2xl animate-pulse">🏆</div>
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="ai-loading-title" class="text-base font-extrabold text-white">Analizando trofeos en la red PlayStation...</h3>
+          <p id="ai-loading-subtitle" class="text-xs text-slate-400 max-w-sm mx-auto">Consultando fichas, alternativas similares y tiempos en HowLongToBeat.</p>
+        </div>
+        <div class="w-64 mx-auto h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-psBlue via-psElectric to-psPlatinum w-2/3 animate-pulse rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MODAL: IMPORTADOR INTELIGENTE DESDE TEXTO ==================== -->
+  <div id="text-importer-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden my-auto max-h-[94vh] flex flex-col">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-lg overflow-hidden p-1">
+            <img src="assets/icons/import.png" alt="" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>📋</span>
+          </span>
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Importador Inteligente desde Texto</h2>
+            <p class="text-xs text-slate-400">Pega listas copiadas de PSNProfiles, PowerPyx, TrueTrophies o LaPS4</p>
+          </div>
+        </div>
+        <button onclick="closeTextImporterModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Selector de Destino -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 w-fit">
+          <button type="button" id="imp-tab-new" onclick="switchImportMode('new')" class="px-4 py-2 rounded-xl text-xs font-bold bg-psBlue text-white transition">Crear juego nuevo</button>
+          <button type="button" id="imp-tab-existing" onclick="switchImportMode('existing')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">Añadir a juego existente</button>
+        </div>
+
+        <!-- Campos: Juego Nuevo -->
+        <div id="imp-new-game-fields" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Título del juego *</label>
+            <input id="imp-title" type="text" placeholder="Ej. Hollow Knight" class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Plataforma</label>
+            <select id="imp-platform" class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric">
+              <option value="PS5">PS5</option>
+              <option value="PS4">PS4</option>
+              <option value="PS5 / PS4">PS5 / PS4</option>
+              <option value="PS3">PS3</option>
+              <option value="PS Vita">PS Vita</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Dif. (1-10)</label>
+              <input id="imp-difficulty" type="number" min="1" max="10" value="5" class="w-full px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Horas</label>
+              <input id="imp-hours" type="text" value="35h" class="w-full px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Campos: Juego Existente -->
+        <div id="imp-existing-game-fields" class="hidden">
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Selecciona el juego de tu biblioteca</label>
+          <select id="imp-existing-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric"></select>
+        </div>
+
+        <!-- Área de Texto + Botones de Análisis -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-200">Pega aquí la lista de trofeos copiada</label>
+            <button type="button" onclick="loadImportExample()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 transition">
+              Cargar ejemplo
+            </button>
+          </div>
+          <textarea id="imp-raw-text" rows="6" placeholder="Pega texto copiado directamente de PSNProfiles, PowerPyx, TrueTrophies o LaPS4..." class="w-full px-3.5 py-3 rounded-2xl bg-slate-950/90 border border-slate-700 text-xs sm:text-sm text-slate-200 placeholder-slate-500 font-mono leading-relaxed focus:outline-none focus:border-psElectric"></textarea>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="parseTextInstant()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+              <span>⚡</span> Analizador Instantáneo (Sin IA)
+            </button>
+            <button type="button" id="imp-ai-parse-btn" onclick="parseTextWithAI()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-md shadow-psBlue/25">
+              <span>✨</span> Analizar y estructurar con IA
+            </button>
+          </div>
+          <div id="imp-status-msg" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+        </div>
+
+        <!-- Vista Previa Editable -->
+        <div id="imp-preview-section" class="hidden space-y-3 pt-2 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-white">
+              Vista previa editable <span id="imp-preview-count" class="ml-1 px-2.5 py-0.5 rounded-full text-xs bg-psBlue/25 text-psPlatinum border border-psBlue/40 tabular-nums">0 trofeos</span>
+            </h3>
+            <span class="text-xs text-slate-400">Edita grados, nombres o elimina falsos positivos antes de guardar</span>
+          </div>
+          <div id="imp-preview-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Pie del Modal Importador -->
+      <div class="p-4 sm:p-5 border-t border-slate-800 bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-slate-400">Tras importar podrás completar las guías paso a paso con IA o manualmente.</span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="closeTextImporterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancelar</button>
+          <button type="button" id="imp-confirm-btn" onclick="confirmImportToLibrary()" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow-ps-glow transition">
+            Importar a mi biblioteca
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL: BIENVENIDA Y REGISTRO RÁPIDO ==================== -->
+  <div id="welcome-profile-modal" class="hidden fixed inset-0 z-[80] bg-black/90 backdrop-blur-lg flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-lg rounded-3xl shadow-2xl border border-psElectric/40 overflow-hidden my-auto">
+      <div class="p-6 border-b border-slate-800/90 bg-gradient-to-br from-psBlue/35 via-slate-900 to-slate-950 text-center space-y-2.5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-psBlue via-psElectric to-sky-200 p-[1.5px] shadow-ps-glow">
+          <div id="welcome-preview-avatar" class="w-full h-full rounded-[14.5px] bg-slate-950 flex items-center justify-center text-3xl overflow-hidden">🎮</div>
+        </div>
+        <h2 class="text-2xl font-black tracking-tight text-white">Bienvenido a Platineitor</h2>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto">
+          Crea tu perfil de cazador en segundos solo con tu nombre. Todo tu progreso, notas y guías quedarán vinculados a tu perfil.
+        </p>
+      </div>
+
+      <form id="welcome-profile-form" onsubmit="handleWelcomeCreateProfile(event)" class="p-6 space-y-5">
+        <div>
+          <label for="welcome-name-input" class="block text-xs font-bold uppercase tracking-wider text-psPlatinum mb-1.5">Tu Nombre o PSN ID *</label>
+          <input id="welcome-name-input" type="text" required maxlength="24" autocomplete="off" placeholder="Ej. Kratos_ES, AlexPS5..." class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-slate-700 text-base font-bold text-white placeholder-slate-500 focus:outline-none focus:border-psElectric" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Elige tu Avatar (opcional)</label>
+          <div id="welcome-avatar-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Color de fondo del avatar</label>
+          <div id="welcome-color-grid" class="flex flex-wrap items-center gap-2.5"></div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-psBlue via-blue-600 to-psElectric hover:brightness-110 text-white font-extrabold text-sm sm:text-base shadow-ps-glow transition active:scale-[0.99]">
+          Crear perfil y empezar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 8. MODAL: PERFIL DE JUGADOR Y MULTI-PERFIL ==================== -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="ps-glass w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden my-auto max-h-[94vh] flex flex-col">
+
+      <!-- Cabecera del Modal -->
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-psElectric"></span>
+          <h2 class="text-lg font-extrabold text-white">Perfil de Jugador</h2>
+        </div>
+        <button onclick="closeProfileModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo Desplazable -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1">
+
+        <!-- Tarjeta de Jugador estilo PlayStation -->
+        <div id="profile-hero-card" class="rounded-3xl p-5 sm:p-6 border border-slate-700/70 relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 relative z-10">
+            <div id="profile-card-avatar" class="w-20 h-20 rounded-2xl bg-black/45 backdrop-blur-md border-2 flex items-center justify-center text-4xl shadow-xl shrink-0 overflow-hidden">🎮</div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="profile-card-name" class="text-2xl font-black text-white truncate">Jugador</h3>
+                <span id="profile-card-rank" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-black/45 text-psPlatinum border border-white/20">Novato de Bronce</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-200 tabular-nums">
+                <span id="profile-card-level" class="text-psPlatinum text-sm font-black">Nivel 1</span>
+                <span class="opacity-50">·</span>
+                <span id="profile-card-points">0 pts</span>
+                <span class="opacity-50">·</span>
+                <span id="profile-card-pct">0% global</span>
+              </div>
+              <!-- Barra de progreso al siguiente nivel -->
+              <div class="pt-1 space-y-1">
+                <div class="flex justify-between text-[11px] text-slate-300 font-semibold tabular-nums">
+                  <span>Progreso al siguiente nivel</span>
+                  <span id="profile-next-lvl-text">0 / 150 pts</span>
+                </div>
+                <div class="w-full h-2 bg-black/45 rounded-full overflow-hidden border border-white/10">
+                  <div id="profile-next-lvl-bar" class="h-full bg-gradient-to-r from-psBlue via-psElectric to-psPlatinum rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desglose Visual de Trofeos -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-5 pt-4 border-t border-white/10 relative z-10 tabular-nums text-center">
+            <div class="p-2.5 rounded-2xl bg-black/35 border border-white/10">
+              <p class="text-[10px] font-bold uppercase text-trophyPlatinum">Platinos</p>
+              <p id="profile-stat-plat" class="text-lg font-black text-white mt-0.5">0</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/35 border border-white/10">
+              <p class="text-[10px] font-bold uppercase text-trophyGold">Oros</p>
+              <p id="profile-stat-gold" class="text-lg font-black text-white mt-0.5">0</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/35 border border-white/10">
+              <p class="text-[10px] font-bold uppercase text-trophySilver">Platas</p>
+              <p id="profile-stat-silver" class="text-lg font-black text-white mt-0.5">0</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/35 border border-white/10">
+              <p class="text-[10px] font-bold uppercase text-trophyBronze">Bronces</p>
+              <p id="profile-stat-bronze" class="text-lg font-black text-white mt-0.5">0</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-2.5 rounded-2xl bg-black/35 border border-white/10">
+              <p class="text-[10px] font-bold uppercase text-slate-300">Total</p>
+              <p id="profile-stat-total" class="text-lg font-black text-psPlatinum mt-0.5">0/0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edición Rápida del Perfil Activo -->
+        <details class="group rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden">
+          <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:bg-slate-800/50 transition">
+            <span>✎ Editar nombre, avatar y color de fondo</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <form onsubmit="handleEditProfile(event)" class="p-4 pt-2 space-y-4 border-t border-slate-800/80">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre / PSN ID</label>
+              <input id="edit-profile-name" type="text" required maxlength="24" class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:border-psElectric" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Avatar</label>
+              <div id="edit-avatar-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Color de fondo del avatar</label>
+              <div id="edit-color-grid" class="flex flex-wrap items-center gap-2.5"></div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-xs font-bold shadow-ps-glow transition">
+                Guardar cambios
+              </button>
+            </div>
+          </form>
+        </details>
+
+        <!-- Selector de Perfiles y Creación Rápida -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-psPlatinum">Perfiles en este dispositivo</h3>
+            <button type="button" onclick="toggleQuickNewProfile()" class="px-3 py-1.5 rounded-xl bg-psBlue/20 hover:bg-psBlue/35 text-psPlatinum border border-psElectric/40 text-xs font-bold transition">
+              + Nuevo perfil
+            </button>
+          </div>
+
+          <!-- Formulario rápido + Nuevo Perfil -->
+          <form id="quick-new-profile-form" onsubmit="handleQuickCreateProfile(event)" class="hidden p-3.5 rounded-2xl bg-slate-900/90 border border-psElectric/40 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="quick-new-name" type="text" required maxlength="24" placeholder="Nombre del nuevo perfil..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-psElectric" />
+              <div class="flex gap-2">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-psBlue hover:bg-blue-600 text-white text-xs font-bold transition">Crear y cambiar</button>
+                <button type="button" onclick="toggleQuickNewProfile(false)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">Cancelar</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Lista de Perfiles -->
+          <div id="profiles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Confirmación de borrado de perfil -->
+          <div id="delete-profile-confirm" class="hidden p-3.5 rounded-2xl bg-rose-950/75 border border-rose-500/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="delete-profile-msg" class="text-xs text-rose-200 font-semibold">¿Eliminar este perfil y todo su progreso?</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="cancelDeleteProfile()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Cancelar</button>
+              <button type="button" onclick="executeDeleteProfile()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">Sí, eliminar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copia de Seguridad Vinculada al Perfil -->
+        <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Copia de seguridad de este perfil</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Exporta o importa el progreso vinculado exclusivamente al perfil activo.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-psPlatinum border border-slate-700 text-xs font-bold transition">
+              💾 Exportar perfil (.json)
+            </button>
+            <button type="button" onclick="document.getElementById('import-json-input').click()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
+              📂 Importar JSON a este perfil
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'platinohub_ps_data_v2';
+    const PROFILES_STORAGE_KEY = 'platineitor_profiles_v1';
+    const ACTIVE_PROFILE_KEY = 'platineitor_active_profile_v1';
+    const CUSTOM_KEY_STORAGE = 'platinohub_custom_apikey';
+    const CUSTOM_LOGO_STORAGE = 'platineitor_custom_logo_v1';
+    const ALL_TAGS = ['Historia', 'Perdible', 'Coleccionable', 'Difícil', 'Combate', 'Exploración', 'Grindeo', 'Online'];
+
+    const PROFILE_AVATARS = ['🎮', '🏆', '⚔️', '🛡️', '🤖', '🕷️', '🐺', '👑'];
+    const PROFILE_ACCENTS = [
+      { id: 'psblue', hex: '#0070d1', label: 'Azul PS' },
+      { id: 'electric', hex: '#00a2ff', label: 'Cian PS5' },
+      { id: 'purple', hex: '#8b5cf6', label: 'Púrpura' },
+      { id: 'crimson', hex: '#f43f5e', label: 'Carmesí' },
+      { id: 'emerald', hex: '#10b981', label: 'Esmeralda' },
+      { id: 'amber', hex: '#f59e0b', label: 'Oro' }
+    ];
+
+    // Estado global
+    let profiles = [];
+    let activeProfileId = null;
+    let games = [];
+    let platformFilter = 'all';
+    let statusFilter = 'all';
+    let sortOrder = 'default';
+    let searchQuery = '';
+    let activeGameId = null;
+    let expandedTrophies = new Set();
+    let importMode = 'new';
+    let importPreviewTrophies = [];
+    let welcomeSelectedAvatar = PROFILE_AVATARS[0];
+    let welcomeSelectedAccent = PROFILE_ACCENTS[0].hex;
+    let editSelectedAvatar = PROFILE_AVATARS[0];
+    let editSelectedAccent = PROFILE_ACCENTS[0].hex;
+    let pendingDeleteProfileId = null;
+    let aiCandidates = [];
+    let aiSearchParams = { platform: 'PS5', depth: '12 y 15' };
+
+    // Catálogo inicial de 7 juegos de PlayStation con guías paso a paso y consejos pro
+    const INITIAL_GAMES = [
+      {
+        id: 'gow-ragnarok',
+        title: 'God of War Ragnarök',
+        platform: 'PS5 / PS4',
+        releaseYear: '2022',
+        developer: 'Santa Monica Studio',
+        synopsis: 'Kratos y Atreus recorren los Nueve Reinos en busca de respuestas mientras las fuerzas asgardianas se preparan para la batalla profetizada que acabará con el mundo.',
+        difficulty: 4,
+        hours: '50h',
+        hltb: { main: '26.5h', mainExtra: '40.5h', completionist: '53.5h' },
+        playthroughs: '1 partida',
+        missables: 0,
+        online: 'No',
+        gradient: 'from-sky-900 via-blue-950 to-slate-950',
+        emblem: '🪓',
+        roadmap: [
+          { step: 'Fase 1: Historia Principal', desc: 'Completa la campaña en cualquier dificultad. Ningún trofeo es perdible y podrás explorar todos los reinos al terminar.' },
+          { step: 'Fase 2: Favores y Coleccionables', desc: 'Cierra los 48 Cuervos de Odín, cofres Nornas, reliquias y favores secundarios de los Nueve Reinos.' },
+          { step: 'Fase 3: Jefes Finales', desc: 'Derrota a las 12 lápidas de Berserker, al Rey Hrólf Kraki y a la Reina Valquiria Gná.' }
+        ],
+        trophies: [
+          {
+            id: 'gow-1', name: 'El oso y el lobo', type: 'platinum', tags: ['Historia'],
+            desc: 'Consigue todos los trofeos.', unlocked: false, notes: '',
+            guide: 'Se desbloquea automáticamente al conseguir el resto de trofeos del juego base (no requiere el DLC Valhalla).',
+            tip: 'Puedes bajar la dificultad a "Quiero una historia" en cualquier momento sin bloquear ningún trofeo.'
+          },
+          {
+            id: 'gow-2', name: 'El verdadero rey', type: 'gold', tags: ['Difícil', 'Combate'],
+            desc: 'Derrota al rey Berserker Hrólf Kraki.', unlocked: false, notes: '',
+            guide: '1. Recoge la empuñadura inerte en Midgard tras completar la historia.\n2. Derrota a los 12 Berserkers repartidos por los Nueve Reinos.\n3. Regresa a la Tumba del Rey en Midgard e interactúa con la lápida central para invocar a Hrólf Kraki.',
+            tip: 'Usa la armadura de Steinbjörn o Berserker a nivel 9 y guarda tu Ira Espartana para cortar sus ataques de anillo azul.'
+          },
+          {
+            id: 'gow-3', name: 'La verdadera reina', type: 'gold', tags: ['Difícil', 'Combate'],
+            desc: 'Derrota a Gná, la reina valquiria.', unlocked: false, notes: '',
+            guide: '1. Termina la historia principal.\n2. Viaja a Muspelheim y dirígete al Crisol.\n3. Atraviesa la grieta lateral hacia el claro de Gná para iniciar el combate.',
+            tip: 'Equipa flechas sónicas y sigilo en Freya para cancelar los ataques elementales de Gná cuando grite "¡Por Asgard!".'
+          },
+          {
+            id: 'gow-4', name: 'El coleccionista', type: 'silver', tags: ['Coleccionable', 'Exploración'],
+            desc: 'Consigue todas las reliquias y empuñaduras.', unlocked: false, notes: '',
+            guide: 'Reúne las 14 reliquias del juego: varias se fabrican en la herrería de Brok y Sindri con páginas perdidas, y otras se obtienen al derrotar jefes y explorar Niflheim, Alfheim y Vanaheim.',
+            tip: 'No olvides recoger la reliquia en la prisión de Asgard que cae en Niflheim tras acabar la campaña.'
+          }
+        ]
+      },
+      {
+        id: 'elden-ring',
+        title: 'Elden Ring',
+        platform: 'PS5 / PS4',
+        releaseYear: '2022',
+        developer: 'FromSoftware',
+        synopsis: 'Álzate, Sinluz, y recorre las vastas Tierras Intermedias para reunir las Grandes Runas, derrotar a los semidioses y convertirte en Señor del Círculo.',
+        difficulty: 7,
+        hours: '85h',
+        hltb: { main: '60h', mainExtra: '101h', completionist: '133h' },
+        playthroughs: '1-3 partidas',
+        missables: 2,
+        online: 'No',
+        gradient: 'from-amber-900 via-yellow-950 to-slate-950',
+        emblem: '💍',
+        roadmap: [
+          { step: 'Fase 1: Exploración y Semidioses', desc: 'Avanza por las Tierras Intermedias derrotando a los portadores de esquirlas y recogiendo armas legendarias antes de quemar el Árbol Áureo.' },
+          { step: 'Fase 2: Jefes Opcionales', desc: 'Derrota a Malenia, Mohg, Placidusax y el Dragón Liche Fortissax (completa la misión de Fia).' },
+          { step: 'Fase 3: Los 3 Finales', desc: 'Consigue Señor del Círculo, Era Estelar (Ranni) y Señor de la Llama Frenética (puedes usar guardado en la nube PS+ tras el jefe final).' }
+        ],
+        trophies: [
+          {
+            id: 'er-1', name: 'Círculo de Elden', type: 'platinum', tags: ['Historia'],
+            desc: 'Obtén todos los trofeos.', unlocked: false, notes: '',
+            guide: 'Desbloquea todos los demás trofeos del juego base (Shadow of the Erdtree no añade trofeos).',
+            tip: 'Sube tu partida a la nube de PS+ justo tras derrotar a la Bestia del Círculo para sacar los 3 finales en una sola partida.'
+          },
+          {
+            id: 'er-2', name: 'Armas legendarias', type: 'gold', tags: ['Coleccionable', 'Perdible'],
+            desc: 'Adquiere todas las armas legendarias.', unlocked: false, notes: '',
+            guide: 'Debes reunir las 9 armas legendarias. La más importante es el Rayo de Gransax en Leyndell, Capital Real: súbete a la lanza gigante dorada tras derrotar a Godfrey espectro.',
+            tip: '¡PERDIBLE! Consigue el Rayo de Gransax ANTES de derrotar a Maliketh en Farum Azula o Leyndell cambiará y no podrás recogerla.'
+          },
+          {
+            id: 'er-3', name: 'Malenia, Espada de Miquella', type: 'gold', tags: ['Difícil', 'Combate'],
+            desc: 'Derrota a Malenia en el Árbol Hierático.', unlocked: false, notes: '',
+            guide: '1. Consigue las dos mitades del Medallón Secreto del Árbol Hierático (Aldea de los Albinaúricos y Castillo de Sol).\n2. Usa el Gran Elevador de Rold y resuelve el puzle de Ordina.\n3. Desciende hasta las raíces del Árbol Hierático.',
+            tip: 'Lleva la Lágrima Mimética +10 y armas con hemorragia o congelación (como Ríos de Sangre o tarros congelantes para cortar su Danza de Aves Acuáticas).'
+          }
+        ]
+      },
+      {
+        id: 'spider-man-2',
+        title: "Marvel's Spider-Man 2",
+        platform: 'PS5',
+        releaseYear: '2023',
+        developer: 'Insomniac Games',
+        synopsis: 'Peter Parker y Miles Morales unen fuerzas en una Nueva York ampliada para enfrentarse a Kraven el Cazador y a la amenaza del simbionte Venom.',
+        difficulty: 3,
+        hours: '28h',
+        hltb: { main: '17h', mainExtra: '23.5h', completionist: '28.5h' },
+        playthroughs: '1 partida',
+        missables: 0,
+        online: 'No',
+        gradient: 'from-rose-900 via-red-950 to-slate-950',
+        emblem: '🕷️',
+        roadmap: [
+          { step: 'Fase 1: Historia Principal', desc: 'Disfruta de la campaña principal en cualquier dificultad. Ningún trofeo es perdible.' },
+          { step: 'Fase 2: Distritos al 100%', desc: 'Completa todos los nidos de simbiontes, bases de cazadores, Spider-Bots y recuerdos de Marko.' },
+          { step: 'Fase 3: Limpieza de Combate', desc: 'Completa los trofeos de habilidades de simbionte, planeo desde el distrito financiero y trajes.' }
+        ],
+        trophies: [
+          {
+            id: 'sm2-1', name: 'Dedicado', type: 'platinum', tags: ['Historia'],
+            desc: 'Consigue todos los trofeos.', unlocked: false, notes: '',
+            guide: 'Se desbloquea automáticamente al completar todos los trofeos del juego base.',
+            tip: 'No necesitas jugar en Nueva Partida+ para el Platino.'
+          },
+          {
+            id: 'sm2-2', name: 'Superior', type: 'gold', tags: ['Exploración', 'Coleccionable'],
+            desc: 'Completa todos los distritos al 100%.', unlocked: false, notes: '',
+            guide: 'Abre el mapa y revisa cada uno de los 14 distritos de Nueva York completando fotos, experimentos de la FEM, escondites de Merodeador, misterios y nidos.',
+            tip: 'Usa la mejora del traje que revela las cajas tecnológicas y Spider-Bots en el minimapa.'
+          },
+          {
+            id: 'sm2-3', name: 'Planeo aéreo', type: 'bronze', tags: ['Exploración'],
+            desc: 'Planea desde el Distrito Financiero hasta Astoria usando solo las alarañas.', unlocked: false, notes: '',
+            guide: '1. Sube a un edificio alto del Distrito Financiero y salta hacia el puente.\n2. Aprovecha los túneles de viento sobre el agua y las corrientes ascendentes.\n3. No toques el suelo ni lances telarañas hasta que aparezca el letrero de Astoria.',
+            tip: 'Activa el túnel de viento del río Este y mantén el impulso pasando por los aros de aire entre los rascacielos.'
+          }
+        ]
+      },
+      {
+        id: 'tlou-part-1',
+        title: 'The Last of Us Part I',
+        platform: 'PS5',
+        releaseYear: '2022',
+        developer: 'Naughty Dog',
+        synopsis: 'Remake completo para PS5 de la aclamada historia de supervivencia de Joel y Ellie a través de unos Estados Unidos devastados por el Cordyceps.',
+        difficulty: 3,
+        hours: '20h',
+        hltb: { main: '15h', mainExtra: '17.5h', completionist: '22.5h' },
+        playthroughs: '1 partida',
+        missables: 0,
+        online: 'No',
+        gradient: 'from-emerald-900 via-teal-950 to-slate-950',
+        emblem: '🌿',
+        roadmap: [
+          { step: 'Fase 1: Historia + Left Behind', desc: 'Completa la campaña principal y el DLC Left Behind (incluido para el Platino en PS5) en cualquier dificultad.' },
+          { step: 'Fase 2: Coleccionables', desc: 'Usa Selección de Capítulos para recoger todos los artefactos, colgantes de Luciérnaga, cómics, chistes de Ellie y conversaciones opcionales.' },
+          { step: 'Fase 3: Mesas y Puertas', desc: 'Abre todas las puertas con daga y usa todas las mesas de trabajo.' }
+        ],
+        trophies: [
+          {
+            id: 'tlou-1', name: 'No puede ser en vano', type: 'platinum', tags: ['Historia'],
+            desc: 'Consigue todos los trofeos.', unlocked: false, notes: '',
+            guide: 'Completa todos los trofeos de la historia principal y de Left Behind. Esta versión de PS5 no tiene trofeos online ni de dificultad.',
+            tip: 'Activa las tarjetas de actividad de PS5 para ver exactamente qué coleccionables te faltan en cada capítulo.'
+          },
+          {
+            id: 'tlou-2', name: 'Crónicas', type: 'gold', tags: ['Coleccionable'],
+            desc: 'Encuentra todas las notas y artefactos.', unlocked: false, notes: '',
+            guide: 'Recoge los 97 artefactos repartidos entre la historia principal y Left Behind. En el capítulo de Invierno, abre la mochila de Ellie y examina todos los objetos que ya lleva encima.',
+            tip: 'En PS5 el contador de capítulos te indica en tiempo real cuántos artefactos llevas en la zona actual.'
+          },
+          {
+            id: 'tlou-3', name: 'Eso es todo lo que tengo', type: 'silver', tags: ['Coleccionable', 'Exploración'],
+            desc: 'Sobrevive a todos los chistes de Ellie.', unlocked: false, notes: '',
+            guide: 'Escucha las 6 sesiones de chistes de Ellie (5 en la campaña y 1 en Left Behind). Quédate quieto junto a Ellie tras limpiar las zonas de Pittsburgh y los Suburbios hasta que saque el libro.',
+            tip: 'No avances a la siguiente sala hasta que Ellie guarde el libro de chistes.'
+          }
+        ]
+      },
+      {
+        id: 'ghost-of-tsushima',
+        title: 'Ghost of Tsushima',
+        platform: 'PS5 / PS4',
+        releaseYear: '2020',
+        developer: 'Sucker Punch Productions',
+        synopsis: 'Jin Sakai debe dejar atrás las tradiciones samurái y forjar un nuevo camino como el Fantasma para liberar la isla de Tsushima de la invasión mongola.',
+        difficulty: 3,
+        hours: '45h',
+        hltb: { main: '25h', mainExtra: '46h', completionist: '61.5h' },
+        playthroughs: '1 partida',
+        missables: 0,
+        online: 'No',
+        gradient: 'from-red-900 via-stone-900 to-slate-950',
+        emblem: '⛩️',
+        roadmap: [
+          { step: 'Fase 1: Liberar Tsushima', desc: 'Completa la historia principal y libera todos los campamentos mongoles de las tres regiones.' },
+          { step: 'Fase 2: Relatos de Tsushima', desc: 'Completa todos los relatos secundarios y los 7 Relatos Míticos.' },
+          { step: 'Fase 3: Santuarios y Limpieza', desc: 'Visita todas las aguas termales, haikus, santuarios sintoístas, guaridas de zorros y altares ocultos.' }
+        ],
+        trophies: [
+          {
+            id: 'got-1', name: 'Leyenda viviente', type: 'platinum', tags: ['Historia'],
+            desc: 'Obtén todos los trofeos.', unlocked: false, notes: '',
+            guide: 'Consigue todos los trofeos del juego base. Ni la Isla Iki ni el modo Legends son necesarios para el Platino.',
+            tip: 'Equipa el Atuendo de Viajero al explorar para que el mando vibre cerca de artefactos y el viento guía te marque ubicaciones.'
+          },
+          {
+            id: 'got-2', name: 'Cuerpo, mente y espíritu', type: 'silver', tags: ['Exploración', 'Coleccionable'],
+            desc: 'Completa todas las aguas termales, haikus, santuarios de Inari y puestos de bambú.', unlocked: false, notes: '',
+            guide: 'Usa el Viento Guía desde el mapa seleccionando cada tipo de actividad para despejar Izuhara, Toyotama y Kamiagata.',
+            tip: 'No olvides el haiku especial de Hiyoshi hablando con el hombre sentado junto a la posada.'
+          },
+          {
+            id: 'got-3', name: 'Honrar a los caídos', type: 'bronze', tags: ['Exploración'],
+            desc: 'Haz una reverencia en 10 altares ocultos en Tsushima.', unlocked: false, notes: '',
+            guide: 'Busca postes de madera con el dibujo de una persona haciendo una reverencia y desliza el dedo hacia abajo en el panel táctil del mando.',
+            tip: 'Si el altar es válido, verás una reacción especial de la naturaleza (luciérnagas, ranas, peces o pétalos).'
+          }
+        ]
+      },
+      {
+        id: 'bloodborne',
+        title: 'Bloodborne',
+        platform: 'PS4',
+        releaseYear: '2015',
+        developer: 'FromSoftware',
+        synopsis: 'Adéntrate en la ciudad maldita de Yharnam durante la noche de cacería y descubre los horrores cósmicos que se esconden tras la plaga de la sangre.',
+        difficulty: 7,
+        hours: '55h',
+        hltb: { main: '33h', mainExtra: '45.5h', completionist: '76h' },
+        playthroughs: '1-3 partidas',
+        missables: 3,
+        online: 'No',
+        gradient: 'from-purple-950 via-rose-950 to-slate-950',
+        emblem: '🩸',
+        roadmap: [
+          { step: 'Fase 1: Noche de Cacería', desc: 'Avanza por Yharnam recogiendo las 3 partes del Cordón Umbilical antes de enfrentarte al jefe final.' },
+          { step: 'Fase 2: Mazmorras del Cáliz', desc: 'Completa los cálices de Pthumeru hasta llegar a la Reina Yharnam (el mayor reto del Platino).' },
+          { step: 'Fase 3: Los 3 Finales y Armas', desc: 'Reúne todas las armas de cazador y herramientas, y desbloquea los 3 finales (puedes usar respaldo en USB/nube).' }
+        ],
+        trophies: [
+          {
+            id: 'bb-1', name: 'Bloodborne', type: 'platinum', tags: ['Historia'],
+            desc: 'Todos los trofeos conseguidos. ¡Enhorabuena!', unlocked: false, notes: '',
+            guide: 'Desbloquea todos los trofeos del juego base (Antiguos Cazadores tiene lista aparte).',
+            tip: 'Haz copia de seguridad antes de hablar con Gehrman bajo el árbol en el Sueño del Cazador para sacar los 3 finales en una sola partida.'
+          },
+          {
+            id: 'bb-2', name: 'Yharnam, Reina Pthumeria', type: 'gold', tags: ['Difícil', 'Combate'],
+            desc: 'Derrota a Yharnam, la reina de sangre del antiguo laberinto.', unlocked: false, notes: '',
+            guide: 'Sigue la ruta de cálices: Pthumeru -> Pthumeru Central -> Pthumeru Inferior -> Loran Enfermo (para Bastardo de Loran) -> Cáliz Maldito y Profanado -> Gran Cáliz de Pthumeru Ihyll.',
+            tip: 'En el Cáliz Profanado tu vida se reduce al 50%; equipa runas de HP y paciencia contra el Perro Guardián y Amygdala.'
+          },
+          {
+            id: 'bb-3', name: 'Esencia de cazador', type: 'gold', tags: ['Coleccionable', 'Perdible'],
+            desc: 'Adquiere todas las armas de cazador.', unlocked: false, notes: '',
+            guide: 'Consigue las 15 armas de mano derecha y 11 de mano izquierda del juego base en un mismo personaje, incluyendo la Garra de Bestia en el Cáliz de Loran Enfermo.',
+            tip: '¡PERDIBLE! Completa la misión de Eileen el Cuervo o acaba con ella para obtener la insignia que desbloquea la Hoja de Piedad.'
+          }
+        ]
+      },
+      {
+        id: 'astro-bot',
+        title: 'Astro Bot',
+        platform: 'PS5',
+        releaseYear: '2024',
+        developer: 'Team Asobi',
+        synopsis: 'Una aventura de plataformas que celebra 30 años de PlayStation a través de más de 50 planetas llenos de secretos, bots especiales y desafíos.',
+        difficulty: 3,
+        hours: '16h',
+        hltb: { main: '10.5h', mainExtra: '14h', completionist: '17h' },
+        playthroughs: '1 partida',
+        missables: 0,
+        online: 'No',
+        gradient: 'from-blue-800 via-cyan-900 to-slate-950',
+        emblem: '🤖',
+        roadmap: [
+          { step: 'Fase 1: Galaxias Principales', desc: 'Completa las 5 galaxias y rescata todos los bots y piezas de puzle que encuentres.' },
+          { step: 'Fase 2: Galaxia Perdida y 300 Bots', desc: 'Descubre los 10 portales ocultos para abrir la Galaxia Perdida y rescata a los 300 bots.' },
+          { step: 'Fase 3: Desafío Maestro', desc: 'Supera el Gran Desafío Maestro en el Lugar del Accidente y completa los trofeos interactivos del campamento.' }
+        ],
+        trophies: [
+          {
+            id: 'ab-1', name: 'Astro-nómico', type: 'platinum', tags: ['Historia'],
+            desc: 'Has conseguido todos los trofeos. ¡Bien hecho y hasta la próxima aventura!', unlocked: false, notes: '',
+            guide: 'Consigue los 43 trofeos del juego base de Astro Bot en PS5.',
+            tip: 'Cuando repitas un nivel, paga 200 monedas al pájaro azul al inicio para que te señale cada bot, puzle y portal oculto.'
+          },
+          {
+            id: 'ab-2', name: 'La guinda del pastel', type: 'gold', tags: ['Difícil', 'Combate'],
+            desc: 'Completa el Gran Desafío Maestro.', unlocked: false, notes: '',
+            guide: 'Rescata a los 300 bots y reúne las piezas de puzle para desbloquear la estatua dorada en el Lugar del Accidente, que da acceso al nivel final sin puntos de control.',
+            tip: 'Tómate tu tiempo en las plataformas de pájaros y usa el ataque giratorio mantenido para alargar ligeramente los saltos difíciles.'
+          },
+          {
+            id: 'ab-3', name: '¡Ojos en la carretera!', type: 'bronze', tags: ['Exploración'],
+            desc: 'Salta sobre todos los coches voladores en el Lugar del Accidente.', unlocked: false, notes: '',
+            guide: 'En el campamento principal, desbloquea la zona de bots con sus trajes especiales e interactúa con los bots icónicos de PlayStation golpeándolos suavemente para activar sus animaciones.',
+            tip: 'Usa la máquina Gatcha hasta vaciarla: muchos trofeos de bronce del campamento requieren el objeto especial de cada bot.'
+          }
+        ]
+      }
+    ];
+
+    // ==================== INICIALIZACIÓN Y PERSISTENCIA MULTI-PERFIL ====================
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      loadCustomLogo();
+      setupSearchListener();
+      renderAll();
+      if (!activeProfileId || profiles.length === 0) {
+        openWelcomeModal();
+      }
+    });
+
+    // ==================== ICONO PERSONALIZADO EN CABECERA ====================
+
+    function loadCustomLogo() {
+      try {
+        const saved = localStorage.getItem(CUSTOM_LOGO_STORAGE);
+        if (saved) applyHeaderLogo(saved);
+      } catch (e) {
+        console.error('Error cargando icono personalizado:', e);
+      }
+    }
+
+    function applyHeaderLogo(dataUrl) {
+      const img = document.getElementById('header-logo-img');
+      const svg = document.getElementById('header-logo-svg');
+      if (!img || !svg) return;
+
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        updateFavicon(dataUrl);
+      } else {
+        // Intenta cargar el icono local assets/logo.png del repositorio; si no existe, muestra el SVG
+        img.src = 'assets/logo.png';
+      }
+    }
+
+    function updateFavicon(dataUrl) {
+      let link = document.querySelector("link[rel~='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.type = 'image/png';
+      link.href = dataUrl;
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            // Redimensionar suavemente a 256x256 para mantener localStorage ligero y nítido
+            const size = 256;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, size, size);
+            const optimizedDataUrl = canvas.toDataURL('image/png');
+
+            localStorage.setItem(CUSTOM_LOGO_STORAGE, optimizedDataUrl);
+            applyHeaderLogo(optimizedDataUrl);
+            showToast('Icono actualizado', 'Tu nuevo logo de Platineitor ya está en la cabecera.', 'platinum');
+          } catch (err) {
+            showToast('Error al guardar icono', 'No se pudo procesar la imagen seleccionada.', 'error');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetCustomLogo() {
+      localStorage.removeItem(CUSTOM_LOGO_STORAGE);
+      applyHeaderLogo(null);
+      showToast('Icono restaurado', 'Se usará assets/logo.png o el icono SVG por defecto.', 'info');
+    }
+
+    // Genera el contenido HTML de un avatar usando assets/avatars/avatar-1..8.png con fallback a emoji
+    function renderAvatarHTML(avatar) {
+      const idx = PROFILE_AVATARS.indexOf(avatar);
+      const safeEmoji = escapeHtml(avatar || '🎮');
+      if (idx === -1) return `<span>${safeEmoji}</span>`;
+      const src = `assets/avatars/avatar-${idx + 1}.png`;
+      return `<img src="${src}" alt="Avatar ${idx + 1}" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" /><span>${safeEmoji}</span>`;
+    }
+
+    function getActiveProfile() {
+      return profiles.find(p => p.id === activeProfileId) || null;
+    }
+
+    function loadData() {
+      try {
+        const rawProfiles = localStorage.getItem(PROFILES_STORAGE_KEY);
+        const savedActiveId = localStorage.getItem(ACTIVE_PROFILE_KEY);
+        if (rawProfiles) {
+          const parsed = JSON.parse(rawProfiles);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            profiles = parsed;
+            const found = profiles.find(p => p.id === savedActiveId) || profiles[0];
+            activeProfileId = found.id;
+            games = Array.isArray(found.games) && found.games.length > 0
+              ? found.games
+              : JSON.parse(JSON.stringify(INITIAL_GAMES));
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Error cargando perfiles:', e);
+      }
+
+      // Sin perfiles todavía: cargar datos previos si existían (para migrar al crear el primer perfil)
+      profiles = [];
+      activeProfileId = null;
+      try {
+        const legacyRaw = localStorage.getItem(STORAGE_KEY);
+        if (legacyRaw) {
+          const parsedLegacy = JSON.parse(legacyRaw);
+          if (Array.isArray(parsedLegacy) && parsedLegacy.length > 0) {
+            games = parsedLegacy;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Error leyendo datos previos:', e);
+      }
+      games = JSON.parse(JSON.stringify(INITIAL_GAMES));
+    }
+
+    function saveData() {
+      try {
+        const active = getActiveProfile();
+        if (active) {
+          active.games = games;
+          localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profiles));
+          localStorage.setItem(ACTIVE_PROFILE_KEY, active.id);
+        } else {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+        }
+      } catch (e) {
+        console.error('Error guardando en localStorage:', e);
+      }
+    }
+
+    // ==================== SISTEMA DE PERFILES Y NIVEL DE TROFEOS ====================
+
+    function calculateProfileStats(profileGames) {
+      let plat = 0, gold = 0, silver = 0, bronze = 0, total = 0, unlocked = 0;
+      (profileGames || []).forEach(g => {
+        (g.trophies || []).forEach(t => {
+          total++;
+          if (t.unlocked) {
+            unlocked++;
+            if (t.type === 'platinum') plat++;
+            else if (t.type === 'gold') gold++;
+            else if (t.type === 'silver') silver++;
+            else bronze++;
+          }
+        });
+      });
+
+      const points = (bronze * 15) + (silver * 30) + (gold * 90) + (plat * 300);
+      const ptsPerLevel = 150;
+      const level = Math.floor(points / ptsPerLevel) + 1;
+      const currentLevelPts = points % ptsPerLevel;
+      const levelPct = Math.round((currentLevelPts / ptsPerLevel) * 100);
+      const globalPct = total > 0 ? Math.round((unlocked / total) * 100) : 0;
+
+      let rank = 'Novato de Bronce';
+      if (level >= 25) rank = 'Dios del Platino';
+      else if (level >= 15) rank = 'Leyenda Platino';
+      else if (level >= 8) rank = 'Maestro de Oro';
+      else if (level >= 4) rank = 'Cazador de Plata';
+
+      return { plat, gold, silver, bronze, total, unlocked, points, level, currentLevelPts, ptsPerLevel, levelPct, globalPct, rank };
+    }
+
+    function renderHeaderProfile() {
+      const active = getActiveProfile();
+      const name = active ? active.name : 'Invitado';
+      const avatar = active ? active.avatar : '🎮';
+      const accent = active ? active.accent : '#0070d1';
+      const stats = calculateProfileStats(games);
+
+      const deskAvatar = document.getElementById('header-avatar-desktop');
+      const deskName = document.getElementById('header-name-desktop');
+      const deskLvl = document.getElementById('header-lvl-desktop');
+      const deskPlat = document.getElementById('header-plat-desktop');
+
+      if (deskAvatar) {
+        deskAvatar.innerHTML = renderAvatarHTML(avatar);
+        deskAvatar.style.background = `${accent}33`;
+        deskAvatar.style.border = `1px solid ${accent}88`;
+      }
+      if (deskName) deskName.textContent = name;
+      if (deskLvl) deskLvl.textContent = `Nv. ${stats.level}`;
+      if (deskPlat) deskPlat.textContent = stats.plat;
+
+      const mobAvatar = document.getElementById('header-avatar-mobile');
+      const mobName = document.getElementById('header-name-mobile');
+      const mobLvl = document.getElementById('header-lvl-mobile');
+
+      if (mobAvatar) {
+        mobAvatar.innerHTML = renderAvatarHTML(avatar);
+        mobAvatar.style.background = `${accent}33`;
+        mobAvatar.style.border = `1px solid ${accent}88`;
+      }
+      if (mobName) mobName.textContent = name;
+      if (mobLvl) mobLvl.textContent = `Nv.${stats.level}`;
+    }
+
+    function renderAvatarSelector(containerId, selectedAvatar, onSelectFnName) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = PROFILE_AVATARS.map(av => `
+        <button type="button" onclick="${onSelectFnName}('${av}')" class="h-11 rounded-xl text-xl flex items-center justify-center border overflow-hidden transition ${
+          av === selectedAvatar
+            ? 'bg-psBlue/30 border-psElectric scale-105 shadow-md'
+            : 'bg-slate-900/80 border-slate-800 hover:border-slate-600'
+        }">${renderAvatarHTML(av)}</button>
+      `).join('');
+    }
+
+    function renderColorSelector(containerId, selectedHex, onSelectFnName) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = PROFILE_ACCENTS.map(c => `
+        <button type="button" onclick="${onSelectFnName}('${c.hex}')" title="${c.label}" class="w-8 h-8 rounded-full transition flex items-center justify-center ${
+          c.hex === selectedHex ? 'ring-2 ring-white ring-offset-2 ring-offset-slate-950 scale-110' : 'opacity-80 hover:opacity-100'
+        }" style="background-color: ${c.hex};"></button>
+      `).join('');
+    }
+
+    function selectWelcomeAvatar(av) {
+      welcomeSelectedAvatar = av;
+      const preview = document.getElementById('welcome-preview-avatar');
+      if (preview) preview.innerHTML = renderAvatarHTML(av);
+      renderAvatarSelector('welcome-avatar-grid', welcomeSelectedAvatar, 'selectWelcomeAvatar');
+    }
+
+    function selectWelcomeAccent(hex) {
+      welcomeSelectedAccent = hex;
+      const preview = document.getElementById('welcome-preview-avatar');
+      if (preview) {
+        preview.style.backgroundColor = `${hex}55`;
+      }
+      renderColorSelector('welcome-color-grid', welcomeSelectedAccent, 'selectWelcomeAccent');
+    }
+
+    function openWelcomeModal() {
+      welcomeSelectedAvatar = PROFILE_AVATARS[0];
+      welcomeSelectedAccent = PROFILE_ACCENTS[0].hex;
+      document.getElementById('welcome-profile-form').reset();
+      const preview = document.getElementById('welcome-preview-avatar');
+      if (preview) {
+        preview.innerHTML = renderAvatarHTML(welcomeSelectedAvatar);
+        preview.style.backgroundColor = `${welcomeSelectedAccent}55`;
+      }
+      renderAvatarSelector('welcome-avatar-grid', welcomeSelectedAvatar, 'selectWelcomeAvatar');
+      renderColorSelector('welcome-color-grid', welcomeSelectedAccent, 'selectWelcomeAccent');
+      document.getElementById('welcome-profile-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      setTimeout(() => document.getElementById('welcome-name-input')?.focus(), 80);
+    }
+
+    function closeWelcomeModal() {
+      document.getElementById('welcome-profile-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleWelcomeCreateProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('welcome-name-input').value.trim();
+      if (!name) return;
+
+      const newProfile = {
+        id: 'prof-' + Date.now(),
+        name,
+        avatar: welcomeSelectedAvatar,
+        accent: welcomeSelectedAccent,
+        createdAt: new Date().toISOString(),
+        games: JSON.parse(JSON.stringify(games))
+      };
+
+      profiles.push(newProfile);
+      activeProfileId = newProfile.id;
+      games = newProfile.games;
+      saveData();
+      closeWelcomeModal();
+      renderAll();
+      showToast(`¡Bienvenido, ${name}!`, 'Tu perfil de cazador ya está activo.', 'platinum');
+    }
+
+    function selectEditAvatar(av) {
+      editSelectedAvatar = av;
+      const avEl = document.getElementById('profile-card-avatar');
+      if (avEl) avEl.innerHTML = renderAvatarHTML(av);
+      renderAvatarSelector('edit-avatar-grid', editSelectedAvatar, 'selectEditAvatar');
+    }
+
+    function selectEditAccent(hex) {
+      editSelectedAccent = hex;
+      const avEl = document.getElementById('profile-card-avatar');
+      if (avEl) {
+        avEl.style.backgroundColor = `${hex}4d`;
+        avEl.style.borderColor = `${hex}99`;
+      }
+      renderColorSelector('edit-color-grid', editSelectedAccent, 'selectEditAccent');
+    }
+
+    function openProfileModal() {
+      const active = getActiveProfile();
+      if (!active) {
+        openWelcomeModal();
+        return;
+      }
+      editSelectedAvatar = active.avatar || PROFILE_AVATARS[0];
+      editSelectedAccent = active.accent || PROFILE_ACCENTS[0].hex;
+      pendingDeleteProfileId = null;
+      document.getElementById('delete-profile-confirm').classList.add('hidden');
+      toggleQuickNewProfile(false);
+      renderProfileModal();
+      document.getElementById('profile-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderProfileModal() {
+      const active = getActiveProfile();
+      if (!active) return;
+      const stats = calculateProfileStats(games);
+
+      const hero = document.getElementById('profile-hero-card');
+      hero.style.background = `linear-gradient(135deg, ${active.accent}44 0%, rgba(15,23,42,0.92) 60%, rgba(5,8,17,0.98) 100%)`;
+
+      const avEl = document.getElementById('profile-card-avatar');
+      avEl.innerHTML = renderAvatarHTML(active.avatar);
+      avEl.style.backgroundColor = `${active.accent}4d`;
+      avEl.style.borderColor = `${active.accent}99`;
+
+      document.getElementById('profile-card-name').textContent = active.name;
+      document.getElementById('profile-card-rank').textContent = stats.rank;
+      document.getElementById('profile-card-level').textContent = `Nivel ${stats.level}`;
+      document.getElementById('profile-card-points').textContent = `${stats.points} pts`;
+      document.getElementById('profile-card-pct').textContent = `${stats.globalPct}% global`;
+      document.getElementById('profile-next-lvl-text').textContent = `${stats.currentLevelPts} / ${stats.ptsPerLevel} pts`;
+      document.getElementById('profile-next-lvl-bar').style.width = `${stats.levelPct}%`;
+
+      document.getElementById('profile-stat-plat').textContent = stats.plat;
+      document.getElementById('profile-stat-gold').textContent = stats.gold;
+      document.getElementById('profile-stat-silver').textContent = stats.silver;
+      document.getElementById('profile-stat-bronze').textContent = stats.bronze;
+      document.getElementById('profile-stat-total').textContent = `${stats.unlocked}/${stats.total}`;
+
+      document.getElementById('edit-profile-name').value = active.name;
+      renderAvatarSelector('edit-avatar-grid', editSelectedAvatar, 'selectEditAvatar');
+      renderColorSelector('edit-color-grid', editSelectedAccent, 'selectEditAccent');
+
+      const listEl = document.getElementById('profiles-list');
+      listEl.innerHTML = profiles.map(p => {
+        const isCurrent = p.id === activeProfileId;
+        const pStats = calculateProfileStats(p.games);
+        return `
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2.5 transition ${
+            isCurrent
+              ? 'bg-psBlue/15 border-psElectric/60'
+              : 'bg-slate-900/75 border-slate-800 hover:border-slate-700'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 overflow-hidden" style="background: ${p.accent}33; border: 1px solid ${p.accent}88;">${renderAvatarHTML(p.avatar)}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-white truncate">${escapeHtml(p.name)}</span>
+                  ${isCurrent ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-psElectric/25 text-psPlatinum">ACTIVO</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-400 font-semibold tabular-nums">Nv. ${pStats.level} · 🏆 ${pStats.plat} · ${pStats.unlocked}/${pStats.total}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${!isCurrent ? `<button type="button" onclick="switchProfile('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-psBlue hover:bg-blue-600 text-white text-xs font-bold transition">Usar</button>` : ''}
+              ${profiles.length > 1 ? `<button type="button" onclick="confirmDeleteProfile('${p.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-400 hover:text-white transition" title="Eliminar perfil">🗑</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleEditProfile(e) {
+      e.preventDefault();
+      const active = getActiveProfile();
+      if (!active) return;
+      const newName = document.getElementById('edit-profile-name').value.trim();
+      if (!newName) return;
+
+      active.name = newName;
+      active.avatar = editSelectedAvatar;
+      active.accent = editSelectedAccent;
+      saveData();
+      renderHeaderProfile();
+      renderProfileModal();
+      showToast('Perfil actualizado', `Cambios guardados para ${newName}.`, 'info');
+    }
+
+    function toggleQuickNewProfile(force) {
+      const form = document.getElementById('quick-new-profile-form');
+      const shouldShow = typeof force === 'boolean' ? force : form.classList.contains('hidden');
+      form.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        form.reset();
+        setTimeout(() => document.getElementById('quick-new-name')?.focus(), 50);
+      }
+    }
+
+    function handleQuickCreateProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('quick-new-name').value.trim();
+      if (!name) return;
+
+      const randomAvatar = PROFILE_AVATARS[profiles.length % PROFILE_AVATARS.length];
+      const randomAccent = PROFILE_ACCENTS[profiles.length % PROFILE_ACCENTS.length].hex;
+
+      const newProfile = {
+        id: 'prof-' + Date.now(),
+        name,
+        avatar: randomAvatar,
+        accent: randomAccent,
+        createdAt: new Date().toISOString(),
+        games: JSON.parse(JSON.stringify(INITIAL_GAMES))
+      };
+
+      profiles.push(newProfile);
+      activeProfileId = newProfile.id;
+      games = newProfile.games;
+      editSelectedAvatar = newProfile.avatar;
+      editSelectedAccent = newProfile.accent;
+      saveData();
+      toggleQuickNewProfile(false);
+      renderAll();
+      renderProfileModal();
+      showToast(`Perfil creado: ${name}`, 'Has cambiado al nuevo perfil.', 'platinum');
+    }
+
+    function switchProfile(profileId) {
+      const target = profiles.find(p => p.id === profileId);
+      if (!target) return;
+      saveData();
+      activeProfileId = target.id;
+      games = Array.isArray(target.games) ? target.games : JSON.parse(JSON.stringify(INITIAL_GAMES));
+      editSelectedAvatar = target.avatar;
+      editSelectedAccent = target.accent;
+      localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+      renderAll();
+      renderProfileModal();
+      showToast(`Perfil activo: ${target.name}`, 'Progreso cargado correctamente.', 'info');
+    }
+
+    function confirmDeleteProfile(profileId) {
+      const target = profiles.find(p => p.id === profileId);
+      if (!target || profiles.length <= 1) return;
+      pendingDeleteProfileId = profileId;
+      document.getElementById('delete-profile-msg').textContent = `¿Eliminar el perfil "${target.name}" y todo su progreso guardado?`;
+      document.getElementById('delete-profile-confirm').classList.remove('hidden');
+    }
+
+    function cancelDeleteProfile() {
+      pendingDeleteProfileId = null;
+      document.getElementById('delete-profile-confirm').classList.add('hidden');
+    }
+
+    function executeDeleteProfile() {
+      if (!pendingDeleteProfileId || profiles.length <= 1) return;
+      const deleted = profiles.find(p => p.id === pendingDeleteProfileId);
+      profiles = profiles.filter(p => p.id !== pendingDeleteProfileId);
+      if (activeProfileId === pendingDeleteProfileId) {
+        activeProfileId = profiles[0].id;
+        games = profiles[0].games;
+        editSelectedAvatar = profiles[0].avatar;
+        editSelectedAccent = profiles[0].accent;
+      }
+      pendingDeleteProfileId = null;
+      document.getElementById('delete-profile-confirm').classList.add('hidden');
+      saveData();
+      renderAll();
+      renderProfileModal();
+      showToast('Perfil eliminado', deleted ? `Se ha borrado "${deleted.name}".` : 'Perfil borrado.', 'info');
+    }
+
+    // ==================== UTILIDADES Y NOTIFICACIONES PS5 ====================
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeFilename(str) {
+      return String(str || 'perfil')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'perfil';
+    }
+
+    function getTrophyColorClass(type) {
+      if (type === 'platinum') return 'text-trophyPlatinum';
+      if (type === 'gold') return 'text-trophyGold';
+      if (type === 'silver') return 'text-trophySilver';
+      return 'text-trophyBronze';
+    }
+
+    function getTrophyLabel(type) {
+      if (type === 'platinum') return 'Platino';
+      if (type === 'gold') return 'Oro';
+      if (type === 'silver') return 'Plata';
+      return 'Bronce';
+    }
+
+    function getTagBadgeClass(tag) {
+      const map = {
+        'Perdible': 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        'Difícil': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        'Coleccionable': 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+        'Historia': 'bg-psBlue/25 text-psPlatinum border-psElectric/40',
+        'Combate': 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+        'Exploración': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        'Grindeo': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        'Online': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
+      };
+      return map[tag] || 'bg-slate-800 text-slate-300 border-slate-700';
+    }
+
+    function showToast(title, subtitle = '', variant = 'trophy') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const isPlat = variant === 'platinum';
+      const icon = isPlat ? '🏆' : (variant === 'gold' ? '🥇' : (variant === 'error' ? '⚠️' : '✨'));
+      const borderClass = isPlat
+        ? 'border-trophyPlatinum/70 shadow-plat-glow'
+        : (variant === 'error' ? 'border-rose-500/60' : 'border-psElectric/45 shadow-ps-glow');
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto ps-glass ${borderClass} rounded-2xl p-3.5 flex items-center gap-3 ps-toast-enter`;
+      toast.innerHTML = `
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0 ${isPlat ? 'plat-shimmer border border-trophyPlatinum/50' : 'bg-psBlue/25 border border-psElectric/35'}">
+          ${icon}
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest ${isPlat ? 'text-trophyPlatinum' : 'text-psElectric'}">
+            ${isPlat ? '¡TROFEO PLATINO CONSEGUIDO!' : (variant === 'error' ? 'AVISO' : 'PLATINEITOR')}
+          </p>
+          <p class="text-sm font-extrabold text-white truncate">${escapeHtml(title)}</p>
+          ${subtitle ? `<p class="text-xs text-slate-300 truncate">${escapeHtml(subtitle)}</p>` : ''}
+        </div>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.remove('ps-toast-enter');
+        toast.classList.add('ps-toast-exit');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // ==================== API GEMINI (CLAVE OPCIONAL) ====================
+
+    function getCustomApiKey() {
+      try {
+        return (localStorage.getItem(CUSTOM_KEY_STORAGE) || '').trim();
+      } catch {
+        return '';
+      }
+    }
+
+    function refreshApiKeyUI() {
+      const key = getCustomApiKey();
+      const badge = document.getElementById('ai-key-badge');
+      const clearBtn = document.getElementById('ai-clear-key-btn');
+      const input = document.getElementById('ai-custom-key');
+      if (badge) badge.classList.toggle('hidden', !key);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !key);
+      if (input) input.value = key ? '••••••••••••••••' : '';
+    }
+
+    function toggleApiKeyPanel(forceOpen) {
+      const panel = document.getElementById('ai-key-panel');
+      if (!panel) return;
+      if (typeof forceOpen === 'boolean') panel.classList.toggle('hidden', !forceOpen);
+      else panel.classList.toggle('hidden');
+      refreshApiKeyUI();
+    }
+
+    function saveCustomApiKey() {
+      const input = document.getElementById('ai-custom-key');
+      const val = (input?.value || '').trim();
+      if (!val || val.startsWith('••')) return;
+      localStorage.setItem(CUSTOM_KEY_STORAGE, val);
+      refreshApiKeyUI();
+      showToast('Clave API guardada', 'Se usará en tus próximas generaciones con IA.', 'info');
+    }
+
+    function clearCustomApiKey() {
+      localStorage.removeItem(CUSTOM_KEY_STORAGE);
+      refreshApiKeyUI();
+      showToast('Clave API eliminada', 'Se ha borrado la clave guardada en tu navegador.', 'info');
+    }
+
+    function extractJSONFromText(rawText) {
+      const stripped = String(rawText || '').replace(/```json\s*/gi, '').replace(/```/g, '').trim();
+      try {
+        return JSON.parse(stripped);
+      } catch {
+        const firstObj = stripped.indexOf('{');
+        const lastObj = stripped.lastIndexOf('}');
+        const firstArr = stripped.indexOf('[');
+        const lastArr = stripped.lastIndexOf(']');
+        if (firstArr !== -1 && (firstObj === -1 || firstArr < firstObj) && lastArr > firstArr) {
+          return JSON.parse(stripped.slice(firstArr, lastArr + 1));
+        }
+        if (firstObj !== -1 && lastObj > firstObj) {
+          return JSON.parse(stripped.slice(firstObj, lastObj + 1));
+        }
+        throw new Error('La respuesta de la IA no tenía un formato JSON válido.');
+      }
+    }
+
+    async function callGeminiJSON(prompt, options = {}) {
+      const apiKey = getCustomApiKey();
+      const model = 'gemini-3-flash-preview';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const useSearch = Boolean(options.useSearch);
+
+      const makeRequest = async (withSearch) => {
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: withSearch
+            ? { temperature: 0.35 }
+            : { temperature: 0.35, responseMimeType: 'application/json' }
+        };
+        if (withSearch) {
+          payload.tools = [{ google_search: {} }];
+        }
+
+        let lastError = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const rawText = parts.map(p => p.text || '').join('\n').trim();
+            return extractJSONFromText(rawText);
+          }
+          const msg = data?.error?.message || `Error HTTP ${res.status}`;
+          lastError = new Error(msg);
+          if (res.status === 429 || res.status >= 500) {
+            await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+            continue;
+          }
+          throw lastError;
+        }
+        throw lastError || new Error('No se pudo conectar con Gemini.');
+      };
+
+      if (useSearch) {
+        try {
+          return await makeRequest(true);
+        } catch (err) {
+          if (/permission|key|401|403/i.test(err.message)) throw err;
+          return await makeRequest(false);
+        }
+      }
+      return await makeRequest(false);
+    }
+
+    // ==================== BUSCADOR UNIVERSAL MULTI-FUENTE ====================
+
+    function setupSearchListener() {
+      const input = document.getElementById('universal-search');
+      if (!input) return;
+      input.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
+        renderMultiSourcePanel();
+        renderGamesGrid();
+      });
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const input = document.getElementById('universal-search');
+      if (input) input.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderMultiSourcePanel();
+      renderGamesGrid();
+    }
+
+    function renderMultiSourcePanel() {
+      const panel = document.getElementById('multi-source-panel');
+      if (!searchQuery) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      document.getElementById('multi-source-query').textContent = searchQuery;
+
+      const q = encodeURIComponent(searchQuery);
+      const sources = [
+        { name: 'PSNProfiles', url: `https://psnprofiles.com/search/games?q=${q}`, tag: 'Guías + Rareza' },
+        { name: 'PowerPyx', url: `https://www.powerpyx.com/?s=${q}`, tag: 'Roadmaps Pro' },
+        { name: 'HowLongToBeat', url: `https://howlongtobeat.com/?q=${q}`, tag: 'Duración Exacta' },
+        { name: 'TrueTrophies', url: `https://www.truetrophies.com/searchresults.aspx?search=${q}`, tag: 'Comunidad' },
+        { name: 'LaPS4', url: `https://www.google.com/search?q=site:laps4.com+guia+trofeos+${q}`, tag: 'Español' },
+        { name: 'YouTube', url: `https://www.youtube.com/results?search_query=${q}+guia+trofeos+platino`, tag: 'Videoguías' }
+      ];
+
+      document.getElementById('multi-source-links').innerHTML = sources.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-900/90 hover:bg-psBlue/25 border border-slate-800 hover:border-psElectric/50 transition flex flex-col justify-between group">
+          <span class="text-xs font-extrabold text-white group-hover:text-psPlatinum flex items-center justify-between">
+            ${s.name} <span class="text-slate-500 group-hover:text-psElectric">↗</span>
+          </span>
+          <span class="text-[10px] font-semibold text-slate-400 mt-0.5">${s.tag}</span>
+        </a>
+      `).join('');
+    }
+
+    // ==================== FILTROS Y RENDERIZADO DEL CATÁLOGO ====================
+
+    function setPlatformFilter(val) {
+      platformFilter = val;
+      document.querySelectorAll('.plat-filter-btn').forEach(btn => {
+        const active = btn.dataset.plat === val;
+        btn.className = `plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${active ? 'bg-psBlue text-white' : 'text-slate-400 hover:text-white'}`;
+      });
+      renderGamesGrid();
+    }
+
+    function setStatusFilter(val) {
+      statusFilter = val;
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        const active = btn.dataset.status === val;
+        btn.className = `status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${active ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'}`;
+      });
+      renderGamesGrid();
+    }
+
+    function setSortOrder(val) {
+      sortOrder = val;
+      renderGamesGrid();
+    }
+
+    function getGameProgress(game) {
+      const list = game.trophies || [];
+      const total = list.length;
+      const unlocked = list.filter(t => t.unlocked).length;
+      const pct = total > 0 ? Math.round((unlocked / total) * 100) : 0;
+      const hasPlat = list.some(t => t.type === 'platinum' && t.unlocked) || (total > 0 && unlocked === total);
+      return { total, unlocked, pct, hasPlat };
+    }
+
+    function parseHoursNumber(hoursStr) {
+      const match = String(hoursStr || '').match(/\d+/);
+      return match ? parseInt(match[0], 10) : 999;
+    }
+
+    function renderAll() {
+      renderHeaderProfile();
+      renderGlobalStats();
+      renderGamesGrid();
+    }
+
+    function renderGlobalStats() {
+      const stats = calculateProfileStats(games);
+      document.getElementById('stat-plat').textContent = stats.plat;
+      document.getElementById('stat-gold').textContent = stats.gold;
+      document.getElementById('stat-silver').textContent = stats.silver;
+      document.getElementById('stat-bronze').textContent = stats.bronze;
+      document.getElementById('stat-total-text').textContent = `${stats.unlocked}/${stats.total}`;
+      document.getElementById('stat-global-pct').textContent = `${stats.globalPct}%`;
+      document.getElementById('stat-global-bar').style.width = `${stats.globalPct}%`;
+    }
+
+    function renderGamesGrid() {
+      const grid = document.getElementById('games-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('catalog-count');
+
+      let filtered = games.filter(g => {
+        if (searchQuery && !g.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+        if (platformFilter !== 'all' && !(g.platform || '').includes(platformFilter)) return false;
+        const prog = getGameProgress(g);
+        if (statusFilter === 'platinum' && !prog.hasPlat) return false;
+        if (statusFilter === 'in_progress' && (prog.unlocked === 0 || prog.hasPlat)) return false;
+        if (statusFilter === 'pending' && prog.unlocked > 0) return false;
+        return true;
+      });
+
+      if (sortOrder === 'progress_desc') filtered.sort((a, b) => getGameProgress(b).pct - getGameProgress(a).pct);
+      else if (sortOrder === 'diff_asc') filtered.sort((a, b) => (a.difficulty || 5) - (b.difficulty || 5));
+      else if (sortOrder === 'diff_desc') filtered.sort((a, b) => (b.difficulty || 5) - (a.difficulty || 5));
+      else if (sortOrder === 'hours_asc') filtered.sort((a, b) => parseHoursNumber(a.hours) - parseHoursNumber(b.hours));
+      else if (sortOrder === 'alpha') filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+      countEl.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'juego' : 'juegos'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(g => {
+        const prog = getGameProgress(g);
+        const diffColor = g.difficulty >= 7 ? 'text-rose-300 bg-rose-500/15 border-rose-500/35' : (g.difficulty >= 5 ? 'text-amber-300 bg-amber-500/15 border-amber-500/35' : 'text-emerald-300 bg-emerald-500/15 border-emerald-500/35');
+        return `
+          <article onclick="openGameDetail('${g.id}')" class="cursor-pointer ps-card ${prog.hasPlat ? 'platinum-card' : ''} rounded-3xl overflow-hidden flex flex-col">
+            <div class="h-28 p-4 bg-gradient-to-br ${g.gradient || 'from-psBlue via-slate-900 to-slate-950'} relative flex items-start justify-between overflow-hidden">
+              <div class="relative z-10 flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl shrink-0">${escapeHtml(g.emblem || '🎮')}</div>
+                <div class="min-w-0">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-black/45 text-white border border-white/20 mb-1">${escapeHtml(g.platform || 'PS5')}</span>
+                  <h3 class="text-base sm:text-lg font-black text-white leading-tight truncate drop-shadow">${escapeHtml(g.title)}</h3>
+                </div>
+              </div>
+              ${prog.hasPlat ? '<span class="relative z-10 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase plat-shimmer text-psPlatinum border border-trophyPlatinum/60 shrink-0">★ PLATINO</span>' : ''}
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold tabular-nums">
+                <span class="px-2.5 py-1 rounded-lg border ${diffColor}">Dif. ${g.difficulty}/10</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 text-slate-300 border border-slate-800">⏱ ${escapeHtml(g.hours)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 ${g.missables > 0 ? 'text-rose-300 border-rose-500/35' : 'text-slate-300 border-slate-800'} border">
+                  ${g.missables > 0 ? `⚠️ ${g.missables} perdibles` : '✓ Sin perdibles'}
+                </span>
+              </div>
+
+              <div class="space-y-1.5 tabular-nums">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400 font-semibold">${prog.unlocked}/${prog.total} trofeos</span>
+                  <span class="font-extrabold ${prog.hasPlat ? 'text-trophyPlatinum' : 'text-psPlatinum'}">${prog.pct}%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                  <div class="h-full bg-gradient-to-r from-psBlue via-psElectric to-psPlatinum rounded-full transition-all duration-500" style="width: ${prog.pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== FICHA DEL JUEGO Y GUÍAS DE TROFEOS ====================
+
+    function openGameDetail(gameId) {
+      const game = games.find(g => g.id === gameId);
+      if (!game) return;
+      activeGameId = gameId;
+      expandedTrophies = new Set();
+
+      document.getElementById('trophy-search-input').value = '';
+      document.getElementById('trophy-status-filter').value = 'all';
+      document.getElementById('trophy-grade-filter').value = 'all';
+      document.getElementById('trophy-tag-filter').value = 'all';
+
+      renderGameDetailHeader(game);
+      renderTrophiesList();
+      document.getElementById('game-detail-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeGameDetailModal() {
+      document.getElementById('game-detail-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      activeGameId = null;
+    }
+
+    function renderGameDetailHeader(game) {
+      const prog = getGameProgress(game);
+      const banner = document.getElementById('detail-banner');
+      banner.className = `p-5 sm:p-7 border-b border-slate-800/90 flex items-start justify-between gap-4 relative overflow-hidden bg-gradient-to-r ${game.gradient || 'from-psBlue via-slate-900 to-slate-950'}`;
+
+      document.getElementById('detail-emblem').textContent = game.emblem || '🎮';
+      document.getElementById('detail-platform').textContent = game.platform || 'PS5';
+      document.getElementById('detail-title').textContent = game.title;
+      document.getElementById('detail-platinum-badge').classList.toggle('hidden', !prog.hasPlat);
+
+      document.getElementById('detail-progress-text').textContent = `${prog.pct}% (${prog.unlocked}/${prog.total})`;
+      document.getElementById('detail-progress-bar').style.width = `${prog.pct}%`;
+
+      const specs = [
+        { label: 'Dificultad', val: `${game.difficulty}/10` },
+        { label: 'Duración', val: game.hours },
+        { label: 'Partidas', val: game.playthroughs || '1 partida' },
+        { label: 'Perdibles', val: String(game.missables ?? 0) },
+        { label: 'Online', val: game.online || 'No' }
+      ];
+      document.getElementById('detail-specs').innerHTML = specs.map(s => `
+        <div class="bg-slate-900/80 rounded-2xl p-2.5 border border-slate-800/90 text-center">
+          <p class="text-[10px] font-bold uppercase text-slate-400">${s.label}</p>
+          <p class="text-xs sm:text-sm font-extrabold text-white mt-0.5 tabular-nums">${escapeHtml(s.val)}</p>
+        </div>
+      `).join('');
+
+      const q = encodeURIComponent(game.title);
+
+      // Descripción y estadísticas de HowLongToBeat
+      const metaTag = document.getElementById('detail-meta-tag');
+      const metaParts = [game.developer, game.releaseYear].filter(Boolean);
+      if (metaParts.length > 0) {
+        metaTag.textContent = `· ${metaParts.join(' · ')}`;
+        metaTag.classList.remove('hidden');
+      } else {
+        metaTag.classList.add('hidden');
+      }
+
+      const synopsisEl = document.getElementById('detail-synopsis');
+      if (game.synopsis) {
+        synopsisEl.textContent = game.synopsis;
+        synopsisEl.classList.remove('hidden');
+      } else {
+        synopsisEl.classList.add('hidden');
+      }
+
+      const hltbLink = document.getElementById('detail-hltb-link');
+      if (hltbLink) hltbLink.href = `https://howlongtobeat.com/?q=${q}`;
+
+      const hltb = game.hltb || {};
+      const mainTime = hltb.main || 'Consultar HLTB';
+      const mainExtraTime = hltb.mainExtra || 'Consultar HLTB';
+      const compTime = hltb.completionist || game.hours || 'Consultar HLTB';
+
+      document.getElementById('detail-hltb-cards').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Historia Principal (Sin opcionales)</p>
+          <p class="text-base sm:text-lg font-black text-white mt-0.5">${escapeHtml(mainTime)}</p>
+          <p class="text-[11px] text-slate-400">Solo campaña principal</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-psElectric">Historia + Opcionales</p>
+          <p class="text-base sm:text-lg font-black text-white mt-0.5">${escapeHtml(mainExtraTime)}</p>
+          <p class="text-[11px] text-slate-400">Campaña y misiones secundarias</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/80 border border-trophyPlatinum/30">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-trophyPlatinum">Completista / Platino</p>
+          <p class="text-base sm:text-lg font-black text-psPlatinum mt-0.5">${escapeHtml(compTime)}</p>
+          <p class="text-[11px] text-slate-400">100% y todos los trofeos</p>
+        </div>
+      `;
+
+      const links = [
+        { name: 'HowLongToBeat', url: `https://howlongtobeat.com/?q=${q}` },
+        { name: 'PSNProfiles', url: `https://psnprofiles.com/search/games?q=${q}` },
+        { name: 'PowerPyx', url: `https://www.powerpyx.com/?s=${q}` },
+        { name: 'TrueTrophies', url: `https://www.truetrophies.com/searchresults.aspx?search=${q}` },
+        { name: 'LaPS4', url: `https://www.google.com/search?q=site:laps4.com+guia+trofeos+${q}` },
+        { name: 'YouTube', url: `https://www.youtube.com/results?search_query=${q}+guia+trofeos+platino` }
+      ];
+      document.getElementById('detail-external-links').innerHTML = links.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-psBlue/25 text-xs font-semibold text-psPlatinum border border-slate-800 hover:border-psElectric/40 transition">${l.name} ↗</a>
+      `).join('');
+
+      const roadmap = game.roadmap || [];
+      document.getElementById('detail-roadmap').innerHTML = roadmap.length > 0
+        ? roadmap.map((r, i) => `
+          <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-1">
+            <p class="text-xs font-extrabold text-psElectric">${escapeHtml(r.step || `Fase ${i + 1}`)}</p>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(r.desc || '')}</p>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-slate-400 col-span-3">Sin hoja de ruta definida.</p>';
+    }
+
+    function renderTrophiesList() {
+      const game = games.find(g => g.id === activeGameId);
+      if (!game) return;
+
+      const q = (document.getElementById('trophy-search-input')?.value || '').trim().toLowerCase();
+      const status = document.getElementById('trophy-status-filter')?.value || 'all';
+      const grade = document.getElementById('trophy-grade-filter')?.value || 'all';
+      const tag = document.getElementById('trophy-tag-filter')?.value || 'all';
+
+      const filtered = (game.trophies || []).filter(t => {
+        if (q && !(t.name.toLowerCase().includes(q) || (t.desc || '').toLowerCase().includes(q) || (t.guide || '').toLowerCase().includes(q))) return false;
+        if (status === 'unlocked' && !t.unlocked) return false;
+        if (status === 'pending' && t.unlocked) return false;
+        if (grade !== 'all' && t.type !== grade) return false;
+        if (tag !== 'all' && !(t.tags || []).includes(tag)) return false;
+        return true;
+      });
+
+      document.getElementById('trophy-filtered-count').textContent = filtered.length;
+      const listEl = document.getElementById('detail-trophies-list');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-8 text-sm text-slate-400 bg-slate-900/50 rounded-2xl border border-slate-800">No hay trofeos que coincidan con los filtros.</div>';
+        return;
+      }
+
+      const gameQ = encodeURIComponent(game.title);
+      listEl.innerHTML = filtered.map(t => {
+        const isExpanded = expandedTrophies.has(t.id);
+        const tQ = encodeURIComponent(`${game.title} ${t.name} trofeo guia`);
+        const tagsHtml = (t.tags || []).map(tg => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${getTagBadgeClass(tg)}">${escapeHtml(tg)}</span>`).join('');
+        const hasGuide = Boolean((t.guide || '').trim());
+
+        return `
+          <div class="rounded-2xl border transition overflow-hidden ${t.unlocked ? 'bg-slate-900/65 border-emerald-500/35' : 'bg-slate-900/90 border-slate-800'}">
+            <div class="p-3.5 sm:p-4 flex items-start gap-3">
+              <button type="button" onclick="toggleTrophyUnlock('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
+                t.unlocked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-600 hover:border-psElectric bg-slate-950'
+              }" title="Marcar trofeo">
+                ${t.unlocked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider ${getTrophyColorClass(t.type)}">🏆 ${getTrophyLabel(t.type)}</span>
+                  <h4 class="text-sm sm:text-base font-extrabold ${t.unlocked ? 'text-slate-300 line-through' : 'text-white'}">${escapeHtml(t.name)}</h4>
+                  ${tagsHtml}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">${escapeHtml(t.desc || '')}</p>
+
+                <div class="flex flex-wrap items-center gap-2 mt-3">
+                  <button type="button" onclick="toggleTrophyExpand('${t.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-psBlue/20 hover:bg-psBlue/35 text-psPlatinum border border-psElectric/35 transition">
+                    ${isExpanded ? '▲ Ocultar guía' : '▼ Ver guía paso a paso'}
+                  </button>
+                  <button type="button" onclick="openTrophyModal('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                    ✎ Editar
+                  </button>
+                  ${!hasGuide ? `<button type="button" onclick="generateSingleTrophyGuideAI('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-psBlue to-psElectric text-white transition">✨ Generar guía IA</button>` : ''}
+                </div>
+              </div>
+            </div>
+
+            ${isExpanded ? `
+              <div class="px-4 pb-4 pt-3 border-t border-slate-800/90 bg-slate-950/65 space-y-3">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-psElectric mb-1">Cómo conseguirlo</p>
+                  <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(t.guide || 'Todavía no hay guía escrita para este trofeo. Pulsa "Editar" o "Generar guía IA".')}</p>
+                </div>
+
+                ${t.tip ? `
+                  <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/35">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-0.5">💡 Consejo Pro / Advertencia</p>
+                    <p class="text-xs text-amber-100 leading-relaxed">${escapeHtml(t.tip)}</p>
+                  </div>
+                ` : ''}
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="text-[11px] font-bold text-slate-400">Buscar este trofeo:</span>
+                  <a href="https://www.youtube.com/results?search_query=${tQ}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold text-rose-300 border border-slate-800">YouTube ↗</a>
+                  <a href="https://www.google.com/search?q=powerpyx+${tQ}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold text-psPlatinum border border-slate-800">PowerPyx ↗</a>
+                  <a href="https://www.google.com/search?q=psnprofiles+${gameQ}+${encodeURIComponent(t.name)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold text-sky-300 border border-slate-800">PSNProfiles ↗</a>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 mb-1">Tus notas personales (autoguardado)</label>
+                  <textarea rows="2" oninput="updateTrophyNote('${t.id}', this.value)" placeholder="Apunta tu progreso, ubicaciones pendientes o intentos..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-psElectric">${escapeHtml(t.notes || '')}</textarea>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTrophyUnlock(trophyId) {
+      const game = games.find(g => g.id === activeGameId);
+      if (!game) return;
+      const trophy = game.trophies.find(t => t.id === trophyId);
+      if (!trophy) return;
+
+      trophy.unlocked = !trophy.unlocked;
+
+      if (trophy.unlocked) {
+        showToast(trophy.name, `${game.title} · Trofeo ${getTrophyLabel(trophy.type)}`, trophy.type);
+
+        // Desbloquear automáticamente el Platino si el resto ya están conseguidos
+        const platTrophy = game.trophies.find(t => t.type === 'platinum');
+        if (platTrophy && !platTrophy.unlocked) {
+          const allOthersDone = game.trophies.filter(t => t.id !== platTrophy.id).every(t => t.unlocked);
+          if (allOthersDone) {
+            platTrophy.unlocked = true;
+            setTimeout(() => showToast(platTrophy.name, `¡Has platinado ${game.title}!`, 'platinum'), 450);
+          }
+        }
+      }
+
+      saveData();
+      renderAll();
+      renderGameDetailHeader(game);
+      renderTrophiesList();
+    }
+
+    function toggleTrophyExpand(trophyId) {
+      if (expandedTrophies.has(trophyId)) expandedTrophies.delete(trophyId);
+      else expandedTrophies.add(trophyId);
+      renderTrophiesList();
+    }
+
+    function toggleAllGuides() {
+      const game = games.find(g => g.id === activeGameId);
+      if (!game) return;
+      const btn = document.getElementById('toggle-all-guides-btn');
+      if (expandedTrophies.size < game.trophies.length) {
+        game.trophies.forEach(t => expandedTrophies.add(t.id));
+        if (btn) btn.textContent = 'Contraer guías';
+      } else {
+        expandedTrophies.clear();
+        if (btn) btn.textContent = 'Expandir guías';
+      }
+      renderTrophiesList();
+    }
+
+    function updateTrophyNote(trophyId, value) {
+      const game = games.find(g => g.id === activeGameId);
+      const trophy = game?.trophies.find(t => t.id === trophyId);
+      if (!trophy) return;
+      trophy.notes = value;
+      saveData();
+    }
+
+    // ==================== MODAL EDITAR / AÑADIR TROFEO ====================
+
+    function openTrophyModal(trophyId) {
+      const game = games.find(g => g.id === activeGameId);
+      if (!game) return;
+      const trophy = trophyId ? game.trophies.find(t => t.id === trophyId) : null;
+
+      document.getElementById('trophy-modal-title').textContent = trophy ? 'Editar Guía de Trofeo' : 'Añadir Nuevo Trofeo';
+      document.getElementById('te-id').value = trophy ? trophy.id : '';
+      document.getElementById('te-name').value = trophy ? trophy.name : '';
+      document.getElementById('te-type').value = trophy ? trophy.type : 'bronze';
+      document.getElementById('te-desc').value = trophy ? trophy.desc : '';
+      document.getElementById('te-guide').value = trophy ? (trophy.guide || '') : '';
+      document.getElementById('te-tip').value = trophy ? (trophy.tip || '') : '';
+
+      const selectedTags = new Set(trophy?.tags || []);
+      document.getElementById('te-tags-container').innerHTML = ALL_TAGS.map(tg => `
+        <label class="cursor-pointer select-none inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200">
+          <input type="checkbox" value="${tg}" ${selectedTags.has(tg) ? 'checked' : ''} class="te-tag-cb accent-psElectric" />
+          ${tg}
+        </label>
+      `).join('');
+
+      document.getElementById('trophy-editor-modal').classList.remove('hidden');
+    }
+
+    function closeTrophyModal() {
+      document.getElementById('trophy-editor-modal').classList.add('hidden');
+    }
+
+    function handleSaveTrophy(e) {
+      e.preventDefault();
+      const game = games.find(g => g.id === activeGameId);
+      if (!game) return;
+
+      const id = document.getElementById('te-id').value;
+      const name = document.getElementById('te-name').value.trim();
+      const type = document.getElementById('te-type').value;
+      const desc = document.getElementById('te-desc').value.trim();
+      const guide = document.getElementById('te-guide').value.trim();
+      const tip = document.getElementById('te-tip').value.trim();
+      const tags = Array.from(document.querySelectorAll('.te-tag-cb:checked')).map(cb => cb.value);
+
+      if (id) {
+        const trophy = game.trophies.find(t => t.id === id);
+        if (trophy) {
+          trophy.name = name;
+          trophy.type = type;
+          trophy.desc = desc;
+          trophy.guide = guide;
+          trophy.tip = tip;
+          trophy.tags = tags;
+        }
+      } else {
+        const newId = 'tr-' + Date.now();
+        game.trophies.push({ id: newId, name, type, desc, guide, tip, tags, unlocked: false, notes: '' });
+        expandedTrophies.add(newId);
+      }
+
+      saveData();
+      closeTrophyModal();
+      renderAll();
+      renderGameDetailHeader(game);
+      renderTrophiesList();
+      showToast('Trofeo guardado', name, 'info');
+    }
+
+    // ==================== MODAL AÑADIR JUEGO MANUAL ====================
+
+    function openAddGameModal() {
+      document.getElementById('add-game-form').reset();
+      document.getElementById('add-game-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAddGameModal() {
+      document.getElementById('add-game-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleCreateGame(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-title').value.trim();
+      if (!title) return;
+
+      const roadmap = [
+        { step: 'Fase 1', desc: document.getElementById('new-step1').value.trim() || 'Completar la historia principal.' },
+        { step: 'Fase 2', desc: document.getElementById('new-step2').value.trim() || 'Recoger coleccionables y misiones secundarias.' },
+        { step: 'Fase 3', desc: document.getElementById('new-step3').value.trim() || 'Limpieza final de trofeos para el Platino.' }
+      ];
+
+      const newGame = {
+        id: 'game-' + Date.now(),
+        title,
+        platform: document.getElementById('new-platform').value,
+        difficulty: parseInt(document.getElementById('new-difficulty').value, 10) || 5,
+        hours: document.getElementById('new-hours').value.trim() || '35h',
+        playthroughs: document.getElementById('new-playthroughs').value.trim() || '1 partida',
+        missables: parseInt(document.getElementById('new-missables').value, 10) || 0,
+        online: document.getElementById('new-online').value,
+        gradient: 'from-blue-900 via-indigo-950 to-slate-950',
+        emblem: '🎮',
+        roadmap,
+        trophies: [
+          {
+            id: 'tr-plat-' + Date.now(),
+            name: `Platino de ${title}`,
+            type: 'platinum',
+            tags: ['Historia'],
+            desc: 'Consigue todos los demás trofeos.',
+            unlocked: false,
+            notes: '',
+            guide: 'Se desbloquea automáticamente al completar todos los trofeos del juego base.',
+            tip: 'Añade trofeos manualmente o usa el Importador de Texto para cargar la lista completa.'
+          }
+        ]
+      };
+
+      games.unshift(newGame);
+      saveData();
+      closeAddGameModal();
+      renderAll();
+      openGameDetail(newGame.id);
+      showToast('Juego añadido', title, 'info');
+    }
+
+    // ==================== BACKUP JSON Y RESTABLECER ====================
+
+    function openBackupModal() {
+      hideResetConfirm();
+      document.getElementById('backup-status-msg').classList.add('hidden');
+      document.getElementById('backup-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backup-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function hideResetConfirm() {
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    }
+
+    function executeResetData() {
+      games = JSON.parse(JSON.stringify(INITIAL_GAMES));
+      saveData();
+      hideResetConfirm();
+      closeBackupModal();
+      renderAll();
+      showToast('Catálogo restablecido', 'Se han restaurado los 7 juegos originales.', 'info');
+    }
+
+    function exportBackupJSON() {
+      const active = getActiveProfile();
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const profileSlug = active ? `-${sanitizeFilename(active.name)}` : '';
+      const payload = {
+        app: 'Platineitor',
+        exportedAt: new Date().toISOString(),
+        profile: active ? { name: active.name, avatar: active.avatar, accent: active.accent } : null,
+        games
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `platineitor${profileSlug}-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Copia exportada', `Archivo platineitor${profileSlug}-${dateStr}.json descargado.`, 'info');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedGames = Array.isArray(parsed) ? parsed : parsed?.games;
+          if (!Array.isArray(importedGames) || importedGames.length === 0) {
+            throw new Error('Formato de copia no válido.');
+          }
+          games = importedGames;
+          saveData();
+          renderAll();
+          if (!document.getElementById('profile-modal').classList.contains('hidden')) renderProfileModal();
+          showToast('Copia importada', `Se cargaron ${games.length} juegos correctamente.`, 'platinum');
+        } catch (err) {
+          showToast('Error al importar', err.message || 'El archivo JSON no es válido.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== GENERADOR AUTOMÁTICO DE GUÍAS CON IA ====================
+
+    function openAIGeneratorModal(prefill = '') {
+      aiCandidates = [];
+      document.getElementById('ai-generator-form').classList.remove('hidden');
+      document.getElementById('ai-candidates-view').classList.add('hidden');
+      document.getElementById('ai-loading-view').classList.add('hidden');
+      document.getElementById('ai-error-box').classList.add('hidden');
+      document.getElementById('ai-game-name').value = prefill || '';
+      refreshApiKeyUI();
+      document.getElementById('ai-generator-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      setTimeout(() => document.getElementById('ai-game-name')?.focus(), 60);
+    }
+
+    function closeAIGeneratorModal() {
+      document.getElementById('ai-generator-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function backToAISearchForm() {
+      document.getElementById('ai-candidates-view').classList.add('hidden');
+      document.getElementById('ai-loading-view').classList.add('hidden');
+      document.getElementById('ai-generator-form').classList.remove('hidden');
+      setTimeout(() => document.getElementById('ai-game-name')?.focus(), 50);
+    }
+
+    function showAIError(errMessage) {
+      document.getElementById('ai-loading-view').classList.add('hidden');
+      document.getElementById('ai-candidates-view').classList.add('hidden');
+      document.getElementById('ai-generator-form').classList.remove('hidden');
+      const errBox = document.getElementById('ai-error-box');
+      errBox.innerHTML = `
+        <p>No se pudo completar la operación: <strong>${escapeHtml(errMessage)}</strong>.</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="toggleApiKeyPanel(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-psPlatinum font-bold">🔑 Configurar Clave API</button>
+          <button type="button" onclick="closeAIGeneratorModal(); openTextImporterModal();" class="px-3 py-1.5 rounded-lg bg-psBlue hover:bg-blue-600 text-white font-bold">⚡ Usar Importador sin IA</button>
+        </div>
+      `;
+      errBox.classList.remove('hidden');
+      if (/permission|key|401|403/i.test(errMessage)) toggleApiKeyPanel(true);
+    }
+
+    async function handleSearchAIGames(e) {
+      e.preventDefault();
+      const query = document.getElementById('ai-game-name').value.trim();
+      const platform = document.getElementById('ai-game-platform').value;
+      const depth = document.getElementById('ai-game-depth').value;
+      if (!query) return;
+
+      aiSearchParams = { platform, depth };
+
+      const formEl = document.getElementById('ai-generator-form');
+      const candEl = document.getElementById('ai-candidates-view');
+      const loadEl = document.getElementById('ai-loading-view');
+      document.getElementById('ai-error-box').classList.add('hidden');
+
+      formEl.classList.add('hidden');
+      candEl.classList.add('hidden');
+      loadEl.classList.remove('hidden');
+      document.getElementById('ai-loading-title').textContent = `Buscando "${query}" y entregas similares...`;
+      document.getElementById('ai-loading-subtitle').textContent = 'Consultando fichas de PlayStation y tiempos en HowLongToBeat (sin opcionales, con opcionales y completista).';
+
+      try {
+        const prompt = `Busca en internet (especialmente en HowLongToBeat y bases de datos de trofeos de PlayStation como PSNProfiles/PowerPyx) el juego "${query}" y entre 3 y 5 juegos similares, entregas de la misma saga o ediciones distintas en PlayStation (PS5/PS4/PS3/PS Vita).
+Por ejemplo, si el usuario busca "jedi survivor", incluye "Star Wars Jedi: Survivor" como primera opción y alternativas relacionadas como "Star Wars Jedi: Fallen Order", "Star Wars Outlaws", etc.
+
+Devuelve ÚNICAMENTE un JSON válido (sin texto adicional fuera del JSON) con este formato exacto:
+{
+  "candidates": [
+    {
+      "title": "Nombre oficial completo del juego",
+      "platform": "PS5 / PS4",
+      "releaseYear": "2023",
+      "developer": "Estudio desarrollador",
+      "emblem": "⚔️",
+      "matchType": "Coincidencia exacta" | "Misma saga" | "Similar",
+      "synopsis": "Resumen breve de 1-2 frases del juego en español.",
+      "difficulty": 5,
+      "playthroughs": "1 partida",
+      "missables": 0,
+      "online": "No",
+      "hltb": {
+        "main": "20h",
+        "mainExtra": "35h",
+        "completionist": "54h"
+      }
+    }
+  ]
+}
+Asegúrate de incluir tiempos reales aproximados de HowLongToBeat en formato corto como "20h" o "26.5h" para: main (solo historia sin opcionales), mainExtra (historia + opcionales) y completionist (100% / platino).`;
+
+        const result = await callGeminiJSON(prompt, { useSearch: true });
+        const list = Array.isArray(result?.candidates) ? result.candidates : (Array.isArray(result) ? result : []);
+        if (list.length === 0) {
+          throw new Error('No se encontraron juegos coincidentes. Prueba con un nombre más específico.');
+        }
+
+        aiCandidates = list;
+        document.getElementById('ai-candidates-subtitle').textContent = `Encontramos ${list.length} fichas para "${query}". Elige la que quieres generar con sus trofeos.`;
+        renderAICandidates();
+
+        loadEl.classList.add('hidden');
+        candEl.classList.remove('hidden');
+      } catch (err) {
+        showAIError(err.message);
+      }
+    }
+
+    function renderAICandidates() {
+      const listEl = document.getElementById('ai-candidates-list');
+      listEl.innerHTML = aiCandidates.map((c, idx) => {
+        const hltb = c.hltb || {};
+        const isExact = /exacta/i.test(c.matchType || '') || idx === 0;
+        const hltbUrl = `https://howlongtobeat.com/?q=${encodeURIComponent(c.title || '')}`;
+        return `
+          <div class="p-4 rounded-2xl border transition ${isExact ? 'bg-psBlue/10 border-psElectric/55 shadow-ps-glow' : 'bg-slate-900/85 border-slate-800 hover:border-slate-600'} space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-slate-950/90 border border-slate-700 flex items-center justify-center text-2xl shrink-0">${escapeHtml(c.emblem || '🎮')}</div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${isExact ? 'bg-psElectric/25 text-psPlatinum border border-psElectric/50' : 'bg-slate-800 text-slate-300 border border-slate-700'}">
+                      ${escapeHtml(c.matchType || (idx === 0 ? 'Coincidencia exacta' : 'Alternativa similar'))}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950 text-slate-300 border border-slate-800">${escapeHtml(c.platform || aiSearchParams.platform)}</span>
+                    ${c.releaseYear ? `<span class="text-[11px] font-semibold text-slate-400">${escapeHtml(c.releaseYear)}</span>` : ''}
+                    ${c.developer ? `<span class="text-[11px] font-semibold text-slate-400">· ${escapeHtml(c.developer)}</span>` : ''}
+                  </div>
+                  <h4 class="text-base font-black text-white leading-snug">${escapeHtml(c.title)}</h4>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(c.synopsis || '')}</p>
+                </div>
+              </div>
+              <button type="button" onclick="selectAICandidateAndGenerate(${idx})" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-psBlue to-psElectric hover:brightness-110 text-white text-xs font-extrabold shadow-md shadow-psBlue/30 transition shrink-0">
+                ✨ Seleccionar y generar guía
+              </button>
+            </div>
+
+            <!-- Ficha de Métricas + HowLongToBeat -->
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-2 border-t border-slate-800/80 text-center tabular-nums">
+              <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+                <p class="text-[9px] font-bold uppercase text-sky-300">Sin opcionales</p>
+                <p class="text-xs font-black text-white mt-0.5">${escapeHtml(hltb.main || 'N/D')}</p>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+                <p class="text-[9px] font-bold uppercase text-psElectric">Con opcionales</p>
+                <p class="text-xs font-black text-white mt-0.5">${escapeHtml(hltb.mainExtra || 'N/D')}</p>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/80 border border-trophyPlatinum/30">
+                <p class="text-[9px] font-bold uppercase text-trophyPlatinum">Platino / 100%</p>
+                <p class="text-xs font-black text-psPlatinum mt-0.5">${escapeHtml(hltb.completionist || 'N/D')}</p>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+                <p class="text-[9px] font-bold uppercase text-slate-400">Dificultad</p>
+                <p class="text-xs font-black text-white mt-0.5">${Number(c.difficulty) || 5}/10</p>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+                <p class="text-[9px] font-bold uppercase text-slate-400">Perdibles</p>
+                <p class="text-xs font-black ${Number(c.missables) > 0 ? 'text-rose-300' : 'text-emerald-300'} mt-0.5">${Number(c.missables) || 0}</p>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col items-center justify-center">
+                <a href="${hltbUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-psElectric hover:underline">HowLongToBeat ↗</a>
+                <span class="text-[9px] text-slate-400 mt-0.5">Online: ${escapeHtml(c.online || 'No')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function selectAICandidateAndGenerate(idx) {
+      const selected = aiCandidates[idx];
+      if (!selected) return;
+
+      const candEl = document.getElementById('ai-candidates-view');
+      const loadEl = document.getElementById('ai-loading-view');
+      candEl.classList.add('hidden');
+      loadEl.classList.remove('hidden');
+      document.getElementById('ai-loading-title').textContent = `Generando guía de "${selected.title}"...`;
+      document.getElementById('ai-loading-subtitle').textContent = 'Creando hoja de ruta, guías paso a paso de trofeos y verificando tiempos de HowLongToBeat.';
+
+      const platform = selected.platform || aiSearchParams.platform;
+      const depth = aiSearchParams.depth;
+      const hltbMain = selected.hltb?.main || '';
+      const hltbExtra = selected.hltb?.mainExtra || '';
+      const hltbComp = selected.hltb?.completionist || '';
+
+      try {
+        const prompt = `Genera una guía completa de trofeos de PlayStation en español para el juego exacto "${selected.title}" (${platform}, ${selected.releaseYear || ''}).
+Usa los tiempos de HowLongToBeat (historia principal sin opcionales, historia con opcionales y completista/platino) e incluye esa información resumida en la guía.
+Devuelve ÚNICAMENTE un objeto JSON válido (sin texto adicional) con esta estructura exacta:
+{
+  "title": "${selected.title}",
+  "platform": "${platform}",
+  "releaseYear": "${selected.releaseYear || ''}",
+  "developer": "${selected.developer || ''}",
+  "synopsis": "Descripción de la guía en español mencionando también cuánto se tarda en completar solo la historia sin opcionales, con opcionales y al 100%/Platino.",
+  "difficulty": ${Number(selected.difficulty) || 5},
+  "hours": "${hltbComp || '35h'}",
+  "hltb": {
+    "main": "${hltbMain || '20h'}",
+    "mainExtra": "${hltbExtra || '35h'}",
+    "completionist": "${hltbComp || '50h'}"
+  },
+  "playthroughs": "${selected.playthroughs || '1 partida'}",
+  "missables": ${Number(selected.missables) || 0},
+  "online": "${selected.online || 'No'}",
+  "emblem": "${selected.emblem || '🏆'}",
+  "roadmap": [
+    {"step": "Fase 1: ...", "desc": "..."},
+    {"step": "Fase 2: ...", "desc": "..."},
+    {"step": "Fase 3: ...", "desc": "..."}
+  ],
+  "trophies": [
+    {
+      "name": "Nombre del trofeo",
+      "type": "platinum|gold|silver|bronze",
+      "tags": ["Historia"],
+      "desc": "Descripción oficial breve",
+      "guide": "Guía detallada paso a paso",
+      "tip": "Consejo pro o advertencia"
+    }
+  ]
+}
+Incluye entre ${depth} trofeos clave reales del juego (el primero debe ser el Platino).`;
+
+        const result = await callGeminiJSON(prompt, { useSearch: true });
+        const finalHltb = {
+          main: result?.hltb?.main || hltbMain || 'Consultar HLTB',
+          mainExtra: result?.hltb?.mainExtra || hltbExtra || 'Consultar HLTB',
+          completionist: result?.hltb?.completionist || hltbComp || result.hours || '35h'
+        };
+
+        const newGame = {
+          id: 'ai-' + Date.now(),
+          title: result.title || selected.title,
+          platform: result.platform || platform,
+          releaseYear: result.releaseYear || selected.releaseYear || '',
+          developer: result.developer || selected.developer || '',
+          synopsis: result.synopsis || selected.synopsis || '',
+          difficulty: Number(result.difficulty) || Number(selected.difficulty) || 5,
+          hours: result.hours || finalHltb.completionist || '35h',
+          hltb: finalHltb,
+          playthroughs: result.playthroughs || selected.playthroughs || '1 partida',
+          missables: Number(result.missables ?? selected.missables ?? 0),
+          online: result.online || selected.online || 'No',
+          gradient: 'from-blue-900 via-slate-900 to-slate-950',
+          emblem: result.emblem || selected.emblem || '🏆',
+          roadmap: Array.isArray(result.roadmap) ? result.roadmap : [],
+          trophies: (Array.isArray(result.trophies) ? result.trophies : []).map((t, i) => ({
+            id: `ai-tr-${Date.now()}-${i}`,
+            name: t.name || `Trofeo ${i + 1}`,
+            type: ['platinum', 'gold', 'silver', 'bronze'].includes(t.type) ? t.type : 'bronze',
+            tags: Array.isArray(t.tags) ? t.tags : ['Historia'],
+            desc: t.desc || '',
+            guide: t.guide || '',
+            tip: t.tip || '',
+            unlocked: false,
+            notes: ''
+          }))
+        };
+
+        games.unshift(newGame);
+        saveData();
+        closeAIGeneratorModal();
+        renderAll();
+        openGameDetail(newGame.id);
+        showToast('Guía generada con IA', `${newGame.title} (${newGame.trophies.length} trofeos)`, 'platinum');
+      } catch (err) {
+        showAIError(err.message);
+      }
+    }
+
+    async function generateSingleTrophyGuideAI(trophyId) {
+      const game = games.find(g => g.id === activeGameId);
+      const trophy = game?.trophies.find(t => t.id === trophyId);
+      if (!game || !trophy) return;
+
+      showToast('Generando guía...', trophy.name, 'info');
+      try {
+        const res = await callGeminiJSON(`Escribe en español una guía paso a paso para el trofeo "${trophy.name}" (${trophy.desc}) del juego "${game.title}" en PlayStation. Devuelve JSON: {"guide": "...", "tip": "..."}`);
+        trophy.guide = res.guide || trophy.guide;
+        trophy.tip = res.tip || trophy.tip;
+        expandedTrophies.add(trophy.id);
+        saveData();
+        renderTrophiesList();
+        showToast('Guía completada', trophy.name, 'platinum');
+      } catch (err) {
+        showToast('Error de IA', `${err.message}. Revisa tu clave API en Generar Guía IA.`, 'error');
+      }
+    }
+
+    async function completeMissingGuidesAI() {
+      const game = games.find(g => g.id === activeGameId);
+      if (!game) return;
+      const missing = game.trophies.filter(t => !(t.guide || '').trim());
+      if (missing.length === 0) {
+        showToast('Todo completo', 'Todos los trofeos de este juego ya tienen guía.', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('complete-missing-ai-btn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Generando guías...'; }
+      try {
+        const names = missing.slice(0, 12).map(t => `- ${t.name}: ${t.desc}`).join('\n');
+        const res = await callGeminiJSON(`Para el juego "${game.title}" de PlayStation, devuelve un array JSON con guías paso a paso en español para estos trofeos:\n${names}\nFormato: [{"name":"...","guide":"...","tip":"..."}]`);
+        if (Array.isArray(res)) {
+          res.forEach(item => {
+            const target = missing.find(t => t.name.toLowerCase() === String(item.name || '').toLowerCase());
+            if (target) {
+              target.guide = item.guide || '';
+              target.tip = item.tip || '';
+            }
+          });
+        }
+        saveData();
+        renderTrophiesList();
+        showToast('Guías completadas', `Se actualizaron trofeos de ${game.title}.`, 'platinum');
+      } catch (err) {
+        showToast('Error de IA', `${err.message}. Configura tu clave API en Generar Guía IA.`, 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span>✨</span> Completar guías faltantes con IA'; }
+      }
+    }
+
+    // ==================== IMPORTADOR INTELIGENTE DESDE TEXTO ====================
+
+    function openTextImporterModal(preselectGameId = null) {
+      importPreviewTrophies = [];
+      document.getElementById('imp-raw-text').value = '';
+      document.getElementById('imp-preview-section').classList.add('hidden');
+      document.getElementById('imp-status-msg').classList.add('hidden');
+      document.getElementById('imp-confirm-btn').disabled = true;
+
+      const select = document.getElementById('imp-existing-select');
+      select.innerHTML = games.map(g => `<option value="${g.id}">${escapeHtml(g.title)} (${escapeHtml(g.platform)})</option>`).join('');
+
+      if (preselectGameId) {
+        switchImportMode('existing');
+        select.value = preselectGameId;
+      } else {
+        switchImportMode('new');
+      }
+
+      document.getElementById('text-importer-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeTextImporterModal() {
+      document.getElementById('text-importer-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function switchImportMode(mode) {
+      importMode = mode;
+      const isNew = mode === 'new';
+      document.getElementById('imp-new-game-fields').classList.toggle('hidden', !isNew);
+      document.getElementById('imp-existing-game-fields').classList.toggle('hidden', isNew);
+      document.getElementById('imp-tab-new').className = `px-4 py-2 rounded-xl text-xs font-bold transition ${isNew ? 'bg-psBlue text-white' : 'text-slate-400 hover:text-white'}`;
+      document.getElementById('imp-tab-existing').className = `px-4 py-2 rounded-xl text-xs font-bold transition ${!isNew ? 'bg-psBlue text-white' : 'text-slate-400 hover:text-white'}`;
+    }
+
+    function loadImportExample() {
+      if (importMode === 'new' && !document.getElementById('imp-title').value.trim()) {
+        document.getElementById('imp-title').value = 'Hollow Knight';
+      }
+      document.getElementById('imp-raw-text').value = `Heart of Hallownest (Platinum) - Acquire all other trophies
+Embrace the Void (Gold) - Ascend the Pantheon of Hallownest and take your place at its peak
+Pure Completion (Silver) - Achieve 112% game completion and finish the game
+Falsehood (Bronze) - Defeat the False Knight`;
+      parseTextInstant();
+    }
+
+    function detectGrade(text) {
+      const low = text.toLowerCase();
+      if (/platino|platinum/.test(low)) return 'platinum';
+      if (/\boro\b|\bgold\b/.test(low)) return 'gold';
+      if (/plata|silver/.test(low)) return 'silver';
+      return 'bronze';
+    }
+
+    function parseTextInstant() {
+      const raw = document.getElementById('imp-raw-text').value.trim();
+      const status = document.getElementById('imp-status-msg');
+      if (!raw) {
+        status.textContent = 'Pega primero una lista de trofeos en el cuadro de texto.';
+        status.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-500/15 text-amber-200 border border-amber-500/35';
+        status.classList.remove('hidden');
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+
+      lines.forEach(line => {
+        const cleanLine = line.replace(/^[\d•\-*]+\.?\s*/, '');
+        const sepMatch = cleanLine.match(/^(.+?)\s*(?:[-–—:|])\s+(.+)$/);
+        let name = cleanLine;
+        let desc = '';
+        if (sepMatch) {
+          name = sepMatch[1].trim();
+          desc = sepMatch[2].trim();
+        }
+        const type = detectGrade(cleanLine);
+        name = name.replace(/\((platinum|platino|gold|oro|silver|plata|bronze|bronce)\)/ig, '').trim();
+        if (name.length >= 2) {
+          parsed.push({ name, type, desc: desc || 'Trofeo importado desde texto.', guide: '', tip: '', tags: ['Historia'] });
+        }
+      });
+
+      importPreviewTrophies = parsed;
+      renderImportPreview();
+      status.textContent = `⚡ Detectados ${parsed.length} trofeos al instante.`;
+      status.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-500/15 text-emerald-200 border border-emerald-500/35';
+      status.classList.remove('hidden');
+    }
+
+    async function parseTextWithAI() {
+      const raw = document.getElementById('imp-raw-text').value.trim();
+      const status = document.getElementById('imp-status-msg');
+      if (!raw) return;
+
+      const btn = document.getElementById('imp-ai-parse-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Analizando con IA...';
+      try {
+        const res = await callGeminiJSON(`Extrae los trofeos de PlayStation de este texto y devuélvelos en español como un array JSON: [{"name":"...","type":"platinum|gold|silver|bronze","desc":"...","tags":["Historia"]}].\n\nTexto:\n${raw}`);
+        if (!Array.isArray(res) || res.length === 0) throw new Error('No se pudieron detectar trofeos.');
+        importPreviewTrophies = res.map(t => ({
+          name: t.name || 'Trofeo',
+          type: ['platinum', 'gold', 'silver', 'bronze'].includes(t.type) ? t.type : 'bronze',
+          desc: t.desc || '',
+          guide: '',
+          tip: '',
+          tags: Array.isArray(t.tags) ? t.tags : ['Historia']
+        }));
+        renderImportPreview();
+        status.textContent = `✨ IA estructuró ${importPreviewTrophies.length} trofeos correctamente.`;
+        status.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-500/15 text-emerald-200 border border-emerald-500/35';
+        status.classList.remove('hidden');
+      } catch (err) {
+        status.textContent = `No se pudo usar IA (${err.message}). Puedes usar el Analizador Instantáneo (⚡).`;
+        status.className = 'text-xs font-semibold p-3 rounded-xl bg-rose-500/15 text-rose-200 border border-rose-500/35';
+        status.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨</span> Analizar y estructurar con IA';
+      }
+    }
+
+    function renderImportPreview() {
+      const section = document.getElementById('imp-preview-section');
+      const list = document.getElementById('imp-preview-list');
+      const count = document.getElementById('imp-preview-count');
+      const confirmBtn = document.getElementById('imp-confirm-btn');
+
+      if (importPreviewTrophies.length === 0) {
+        section.classList.add('hidden');
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      section.classList.remove('hidden');
+      confirmBtn.disabled = false;
+      count.textContent = `${importPreviewTrophies.length} trofeos`;
+
+      list.innerHTML = importPreviewTrophies.map((t, idx) => `
+        <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <select onchange="updatePreviewTrophy(${idx}, 'type', this.value)" class="sm:col-span-2 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+            <option value="platinum" ${t.type === 'platinum' ? 'selected' : ''}>Platino</option>
+            <option value="gold" ${t.type === 'gold' ? 'selected' : ''}>Oro</option>
+            <option value="silver" ${t.type === 'silver' ? 'selected' : ''}>Plata</option>
+            <option value="bronze" ${t.type === 'bronze' ? 'selected' : ''}>Bronce</option>
+          </select>
+          <input type="text" value="${escapeHtml(t.name)}" oninput="updatePreviewTrophy(${idx}, 'name', this.value)" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-bold text-white" />
+          <input type="text" value="${escapeHtml(t.desc)}" oninput="updatePreviewTrophy(${idx}, 'desc', this.value)" class="sm:col-span-5 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-300" />
+          <button type="button" onclick="removePreviewTrophy(${idx})" class="sm:col-span-1 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white text-xs font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function updatePreviewTrophy(idx, field, val) {
+      if (importPreviewTrophies[idx]) importPreviewTrophies[idx][field] = val;
+    }
+
+    function removePreviewTrophy(idx) {
+      importPreviewTrophies.splice(idx, 1);
+      renderImportPreview();
+    }
+
+    function confirmImportToLibrary() {
+      if (importPreviewTrophies.length === 0) return;
+      const stamped = importPreviewTrophies.map((t, i) => ({
+        id: `imp-${Date.now()}-${i}`,
+        name: t.name.trim() || `Trofeo ${i + 1}`,
+        type: t.type,
+        desc: t.desc.trim(),
+        guide: t.guide || '',
+        tip: t.tip || '',
+        tags: t.tags || ['Historia'],
+        unlocked: false,
+        notes: ''
+      }));
+
+      let targetGameId = null;
+
+      if (importMode === 'new') {
+        const title = document.getElementById('imp-title').value.trim();
+        if (!title) {
+          showToast('Falta el título', 'Escribe el nombre del juego antes de importar.', 'error');
+          return;
+        }
+        const newGame = {
+          id: 'imp-game-' + Date.now(),
+          title,
+          platform: document.getElementById('imp-platform').value,
+          difficulty: parseInt(document.getElementById('imp-difficulty').value, 10) || 5,
+          hours: document.getElementById('imp-hours').value.trim() || '35h',
+          playthroughs: '1 partida',
+          missables: 0,
+          online: 'No',
+          gradient: 'from-cyan-900 via-slate-900 to-slate-950',
+          emblem: '📋',
+          roadmap: [
+            { step: 'Fase 1: Historia', desc: 'Avanza por la campaña principal revisando posibles trofeos perdibles.' },
+            { step: 'Fase 2: Limpieza', desc: 'Completa los trofeos restantes de la lista importada.' }
+          ],
+          trophies: stamped
+        };
+        games.unshift(newGame);
+        targetGameId = newGame.id;
+      } else {
+        targetGameId = document.getElementById('imp-existing-select').value;
+        const target = games.find(g => g.id === targetGameId);
+        if (!target) return;
+        target.trophies.push(...stamped);
+      }
+
+      saveData();
+      closeTextImporterModal();
+      renderAll();
+      openGameDetail(targetGameId);
+      showToast('Importación completada', `Se añadieron ${stamped.length} trofeos.`, 'platinum');
+    }
+  </script>
+</body>
+</html>
